@@ -63,7 +63,7 @@ function Portada() {
       </div>
 
       <figure className="portada-logo" aria-hidden="true">
-        <img src="/img/logo-tvu.webp" alt="" fetchPriority="high" />
+        <img src={`${import.meta.env.BASE_URL}img/logo-tvu.webp`} alt="" fetchPriority="high" />
         <figcaption><span className="punto-vivo" /> Señal abierta · Canal 11</figcaption>
       </figure>
 
@@ -156,7 +156,7 @@ export function Home() {
         <div className="ubicacion ubicacion-tvu">
           {/* Imagen liviana (sin mapa externo): al hacer clic abre Google Maps */}
           <a href={UBICACION_MAPS} target="_blank" rel="noreferrer" aria-label="Abrir la ubicación del Canal 11 en Google Maps">
-            <img src="/img/ubicacion-mapa.webp" alt="Mapa: Canal 11 TV Universitaria dentro de la UAGRM, sobre la Av. Hernando Sanabria" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}img/ubicacion-mapa.webp`} alt="Mapa: Canal 11 TV Universitaria dentro de la UAGRM, sobre la Av. Hernando Sanabria" loading="lazy" />
           </a>
           <div className="ubicacion-tarjeta">
             <div className="ubicacion-cabeza">

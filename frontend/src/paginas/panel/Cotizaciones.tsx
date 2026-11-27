@@ -2,7 +2,7 @@
 import { ArrowLeft, Banknote, CalendarPlus, Check, CreditCard, Lock, Minus, Plus, QrCode, Upload, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { api, ErrorApi, listarTodo } from '../../api/cliente';
+import { api, ErrorApi, listarTodo, recurso } from '../../api/cliente';
 import type { Cotizacion, Cuota, Pago, Registro, Servicio } from '../../api/tipos';
 import { bs, Cargando, Confirmar, Estado, fecha, fechaHora, nombreCotizacion } from '../../componentes/comunes';
 import { Selector } from '../../componentes/Selector';
@@ -432,7 +432,7 @@ export function CotizacionDetalle() {
             <ul className="lista-simple">
               {cot.materiales!.map((m) => (
                 <li key={String(m.id)}>
-                  <a className="enlace" href={String(m.archivo)} target="_blank" rel="noreferrer">{String(m.titulo)}</a>
+                  <a className="enlace" href={recurso(m.archivo)} target="_blank" rel="noreferrer">{String(m.titulo)}</a>
                   <Estado valor={String(m.estado)} />
                 </li>
               ))}

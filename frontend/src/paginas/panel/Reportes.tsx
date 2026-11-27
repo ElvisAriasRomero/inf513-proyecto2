@@ -74,7 +74,7 @@ export function Reportes() {
 
       <div className="tarjeta hoja-reporte">
         <div className="reporte-cabecera">
-          <img src="/img/logo-tvu.webp" alt="" className="solo-imprimir" />
+          <img src={`${import.meta.env.BASE_URL}img/logo-tvu.webp`} alt="" className="solo-imprimir" />
           <div>
             <h2><FileText /> {info.texto}</h2>
             <small>{info.ayuda} Período: {periodo}. Generado el {new Date().toLocaleString('es-BO', { dateStyle: 'medium', timeStyle: 'short' })}.</small>

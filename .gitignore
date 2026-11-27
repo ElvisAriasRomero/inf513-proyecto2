@@ -17,3 +17,7 @@ Thumbs.db
 
 # Caché de compilación de TypeScript
 *.tsbuildinfo
+
+# Paquete armado para el servidor (lleva el .env con claves)
+deploy/salida/
+__pycache__/

@@ -23,7 +23,7 @@ export function App() {
   return (
     <ProveedorSesion>
       <ProveedorAvisos>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             <Route element={<SitioLayout />}>
               <Route index element={<Home />} />

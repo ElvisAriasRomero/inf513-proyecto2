@@ -2,7 +2,7 @@
 import { BarChart3, Check, CheckCheck, Flag, ImageIcon, QrCode, Radar, RefreshCw, Search, Send, Ban, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api, ErrorApi, listarTodo } from '../../api/cliente';
+import { api, ErrorApi, listarTodo, recurso } from '../../api/cliente';
 import type { Pago, Registro } from '../../api/tipos';
 import { bs, esContrato, Estado, fecha, fechaHora, hora, Modal, rutaCotizacion } from '../../componentes/comunes';
 import { CamposFormulario, cuerpoCompleto, type DefCampo, type Opcion, type Valores } from '../../componentes/Formulario';
@@ -187,7 +187,7 @@ function VistaMaterial({ archivo, actual, tipo }: { archivo: unknown; actual: un
   useEffect(() => () => { if (nuevo) URL.revokeObjectURL(nuevo); }, [nuevo]);
   // Se muestran los archivos subidos y los enlaces directos a una imagen o video; los de Drive u otras páginas no se pueden incrustar
   const enlace = typeof actual === 'string' ? actual : '';
-  const guardado = enlace.startsWith('/storage/') || /^https?:\/\/.+\.(jpe?g|png|webp|gif|mp4|webm)(\?.*)?$/i.test(enlace) ? enlace : null;
+  const guardado = enlace.startsWith('/storage/') || /^https?:\/\/.+\.(jpe?g|png|webp|gif|mp4|webm)(\?.*)?$/i.test(enlace) ? recurso(enlace) : null;
   const url = nuevo ?? guardado;
   const esVideo = nuevo ? (archivo as File).type.startsWith('video/') : tipo === 'video' || /\.(mp4|webm)(\?.*)?$/i.test(enlace);
   if (!url) {
@@ -209,7 +209,7 @@ function ValidarMaterial({ r, recargar }: { r: Registro; recargar: () => void })
                          exito="Material validado." recargar={recargar}
                          // Aprobado: de vuelta al contrato, donde ya se pueden programar sus publicaciones
                          despues={(v) => (v.estado === 'aprobado' ? navegar(`/panel/contratos/${r.cotizacion_id}`) : recargar())}
-                         ayuda={<p><a className="enlace" href={String(r.archivo)} target="_blank" rel="noreferrer">Abrir el archivo</a> antes de decidir.</p>}
+                         ayuda={<p><a className="enlace" href={recurso(r.archivo)} target="_blank" rel="noreferrer">Abrir el archivo</a> antes de decidir.</p>}
                          campos={[
                            { nombre: 'estado', etiqueta: 'Decisión', tipo: 'select', requerido: true, ancho: true,
                              opciones: [{ valor: 'aprobado', texto: 'Aprobar' }, { valor: 'rechazado', texto: 'Rechazar' }] },
@@ -228,7 +228,7 @@ export const materiales: Modulo = {
     { titulo: 'Título', valor: (r) => <strong>{s(r.titulo)}</strong> },
     { titulo: 'Contrato', valor: (r) => `#${r.cotizacion_id}` },
     { titulo: 'Tipo', valor: (r) => (r.tipo === 'video' ? 'Video' : 'Imagen') },
-    { titulo: 'Archivo', valor: (r) => <a className="enlace" href={String(r.archivo)} target="_blank" rel="noreferrer">Abrir</a> },
+    { titulo: 'Archivo', valor: (r) => <a className="enlace" href={recurso(r.archivo)} target="_blank" rel="noreferrer">Abrir</a> },
     { titulo: 'Estado', valor: (r) => <Estado valor={String(r.estado)} /> },
     { titulo: 'Observación', valor: (r) => s(r.observacion), ancho: true },
   ],

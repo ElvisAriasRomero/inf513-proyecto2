@@ -67,7 +67,7 @@ export async function pedir<T>(metodo: string, ruta: string, cuerpo?: Cuerpo): P
 
   let respuesta: Response;
   try {
-    respuesta = await fetch(`/api${ruta}`, { method: metodo, headers: cabeceras, body: cuerpo instanceof FormData ? cuerpo : cuerpo ? JSON.stringify(cuerpo) : undefined });
+    respuesta = await fetch(`${import.meta.env.BASE_URL}api${ruta}`, { method: metodo, headers: cabeceras, body: cuerpo instanceof FormData ? cuerpo : cuerpo ? JSON.stringify(cuerpo) : undefined });
   } catch {
     throw new ErrorApi(0, {});
   }
@@ -105,3 +105,9 @@ export async function listar<T>(ruta: string): Promise<Paginado<T>> {
 
 /** Todos los registros de un listado (para selects). */
 export const listarTodo = <T>(ruta: string) => listar<T>(ruta).then((d) => d.data);
+
+/** Archivos subidos ("/storage/...") van bajo la carpeta donde corre el sistema (en el servidor, /inf513/grupo13sc/proyecto2/). */
+export const recurso = (ruta: unknown) => {
+  const r = String(ruta ?? '');
+  return r.startsWith('/storage/') ? import.meta.env.BASE_URL + r.slice(1) : r;
+};

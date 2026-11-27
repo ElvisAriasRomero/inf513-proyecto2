@@ -24,6 +24,9 @@
 .nav-enlace.active { opacity: 1; }
 .nav-enlace.active::after { transform: scaleX(1); }
 .nav .nav-derecha { margin-left: 0; }
+/* Barra más baja: menos relleno y escudo más chico */
+.nav-contenido { padding-top: .4rem; padding-bottom: .4rem; }
+.nav .logo .logo-escudo { height: 2.2rem; }
 
 /* Buscador del encabezado (requisito 9) */
 .buscador-sitio { position: relative; display: flex; align-items: center; flex: 0 1 19rem; margin-left: auto; min-width: 0; }
@@ -90,7 +93,6 @@
 .seccion { padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .seccion-encabezado { margin-bottom: 1.1rem; }
 :root[data-tema="oscuro"] .seccion { background: var(--fondo); }
-.seccion:nth-of-type(odd) { background: var(--superficie-2); }
 .servicio-precio strong { font-size: 1.35rem; color: var(--marca); }
 .servicio-icono { background: color-mix(in srgb, var(--marca) 12%, transparent); color: var(--marca); }
 .servicio:nth-child(even) .servicio-icono { background: color-mix(in srgb, var(--acento) 12%, transparent); color: var(--acento); }
@@ -354,7 +356,9 @@ section > .tarjeta + .tarjeta, .pagina-libre > .rejilla-graficos + .dashboard-cu
 .pagina-cotizador > .cotizador { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
 .pagina-cotizador .cotizador > .tarjeta:first-child { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .pagina-cotizador .lista-servicios { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: .25rem; }
-.pagina-cotizador .resumen-cotizacion { align-self: start; position: static; }
+/* Forma de pago: mismo alto que la tarjeta de servicios, con el botón de registrar abajo */
+.pagina-cotizador .resumen-cotizacion { align-self: stretch; position: static; display: flex; flex-direction: column; }
+.pagina-cotizador .resumen-cotizacion > .btn-bloque { margin-top: auto; }
 @media (max-width: 900px) {   /* en celular sí se desplaza la página entera */
   .panel-contenido:has(> .pagina-cotizador) { overflow-y: auto; }
   .panel-contenido > .pagina-cotizador { display: block; height: auto; }

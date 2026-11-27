@@ -25,7 +25,7 @@ export const enlaceWhatsapp = (mensaje = 'Hola Canal 11 TVU, quiero información
 export function Logo({ compacto = false, fondo = 'auto' }: { compacto?: boolean; fondo?: 'auto' | 'oscuro' }) {
   return (
     <span className={`logo logo-texto logo-${fondo}`} aria-label={`${NOMBRE} · ${LEMA}`}>
-      <img className="logo-escudo" src="/img/logo-tvu.webp" alt="" width="40" height="45" />
+      <img className="logo-escudo" src={`${import.meta.env.BASE_URL}img/logo-tvu.webp`} alt="" width="40" height="45" />
       {!compacto && <span className="logo-nombre"><strong>{NOMBRE}</strong><small>{LEMA}</small></span>}
     </span>
   );
@@ -34,7 +34,7 @@ export function Logo({ compacto = false, fondo = 'auto' }: { compacto?: boolean;
 // ---------------------------------------------------------------------------
 // Íconos de marcas: SVG vectoriales a color en public/img/redes/ (de la carpeta logos-redes)
 // ---------------------------------------------------------------------------
-const Icono = ({ red }: { red: string }) => <img className="icono-red" src={`/img/redes/${red}.svg`} alt="" aria-hidden="true" width="24" height="24" />;
+const Icono = ({ red }: { red: string }) => <img className="icono-red" src={`${import.meta.env.BASE_URL}img/redes/${red}.svg`} alt="" aria-hidden="true" width="24" height="24" />;
 
 export const IconoFacebook = () => <Icono red="facebook" />;
 export const IconoInstagram = () => <Icono red="instagram" />;
