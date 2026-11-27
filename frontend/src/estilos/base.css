@@ -1,0 +1,51 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100dvh;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+  transition: background-color var(--transicion), color var(--transicion);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  text-transform: var(--titulo-mayus);
+}
+h1 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--marca) 25%, transparent); }
+
+/* Scroll delgado y casi transparente en todo el sistema (tablas, detalles, modales) */
+* { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+*::-webkit-scrollbar-track { background: transparent; }
+
+.enlace { color: var(--marca); font-weight: 600; }
+.enlace:hover { text-decoration: underline; }
+
+@keyframes giro { to { transform: rotate(360deg); } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

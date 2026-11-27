@@ -1,0 +1,19 @@
+# Configuración local del editor / Claude Code
+.claude/
+
+# Dependencias y compilados (se instalan con composer install / npm install)
+**/node_modules/
+**/vendor/
+frontend/dist/
+
+# Claves y configuración local: NUNCA se suben (copiar backend/.env.example a backend/.env)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+
+# Caché de compilación de TypeScript
+*.tsbuildinfo

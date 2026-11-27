@@ -1,0 +1,538 @@
+/* ---------- Accesibilidad: saltar al contenido ---------- */
+.saltar { position: absolute; left: -999px; top: .5rem; z-index: 2000; padding: .6rem 1rem; border-radius: var(--radio-boton); background: var(--marca); color: var(--sobre-marca); font-weight: 700; }
+.saltar:focus { left: .5rem; }
+
+/* ---------- Logo ---------- */
+.logo .logo-escudo { height: 2.6rem; width: auto; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .18)); }
+.mini .logo .logo-escudo { height: 2.3rem; }
+.logo-nombre small { text-transform: uppercase; }
+
+/* ---------- Botones de la página pública: azul (principal) y rojo (crear cuenta / cotizar) ---------- */
+.sitio .btn-principal, .btn-principal { background: var(--marca); color: var(--sobre-marca); border: 1px solid transparent; }
+.sitio .btn-registro, .btn-registro { background: var(--acento); color: var(--sobre-acento); }
+.btn-registro:hover:not(:disabled) { background: var(--acento-fuerte); }
+.btn-chico { min-height: 1.9rem; padding: .25rem .75rem; font-size: .8rem; }
+
+/* ---------- Barra superior: el menú colapsa antes porque ahora lleva el buscador ---------- */
+@media (min-width: 1101px) and (max-width: 1460px) {
+  .nav-contenido { justify-content: flex-start; }
+  .nav-menu { display: none; }
+  .nav-enlaces { position: static; flex-direction: row; align-items: center; gap: 1.2rem; padding: 0; background: none; color: inherit; border: 0; box-shadow: none; transform: none; opacity: 1; visibility: visible; }
+  .nav-enlaces > a:not(.btn) { padding: .45rem 0; border: 0; }
+}
+.nav-enlaces { margin-left: 1rem; }
+.nav-enlace.active { opacity: 1; }
+.nav-enlace.active::after { transform: scaleX(1); }
+.nav .nav-derecha { margin-left: 0; }
+
+/* Buscador del encabezado (requisito 9) */
+.buscador-sitio { position: relative; display: flex; align-items: center; flex: 0 1 19rem; margin-left: auto; min-width: 0; }
+.buscador-sitio svg { position: absolute; left: .75rem; width: 1rem; height: 1rem; opacity: .65; pointer-events: none; }
+.buscador-sitio input {
+  width: 100%; min-height: 2.3rem; padding: .45rem .9rem .45rem 2.2rem;
+  border: 1px solid var(--borde-fuerte); border-radius: 999px; background: var(--superficie); color: var(--texto); font-size: .86rem;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.buscador-sitio input:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 3px color-mix(in srgb, var(--marca) 22%, transparent); }
+.buscador-sitio.claro input { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .28); color: #fff; backdrop-filter: blur(8px); }
+.buscador-sitio.claro input::placeholder { color: rgba(255, 255, 255, .65); }
+.buscador-sitio.claro svg { color: #fff; }
+.buscador-sitio.con-error input { border-color: var(--acento); }
+.buscador-error { position: absolute; top: calc(100% + .3rem); left: .5rem; padding: .25rem .6rem; border-radius: 6px; background: var(--acento); color: #fff; font-size: .75rem; white-space: nowrap; }
+@media (max-width: 1100px) { .buscador-sitio { order: 3; flex: 1 1 100%; margin: .25rem 0 0; } .nav-contenido { flex-wrap: wrap; row-gap: .5rem; } }
+.nav-menu { color: inherit; }
+
+/* ---------- Portada TVU: azul noche plano + cuadrícula, franjas azul/roja y logo en panel de vidrio ---------- */
+.portada.portada-tvu { background: #0a1530; gap: clamp(1rem, 4vw, 4rem); padding-bottom: 7rem; }
+.portada.portada-tvu::before { content: none; }
+.portada-tvu .portada-rejilla, .portada-tvu .portada-luz {
+  background-image:
+    linear-gradient(rgba(91, 140, 255, .14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 140, 255, .14) 1px, transparent 1px);
+}
+.portada-tvu .portada-luz {
+  background-image:
+    linear-gradient(rgba(91, 140, 255, .45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 140, 255, .45) 1px, transparent 1px);
+}
+/* Dos franjas planas (azul y roja) cruzando en diagonal, como el trazo del logo */
+.portada-franja { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.portada-franja span { position: absolute; right: -10%; width: 70%; height: 3.2rem; transform: rotate(-12deg); opacity: .16; }
+.portada-franja span:first-child { top: 22%; background: #1747c8; }
+.portada-franja span:last-child { top: 34%; height: 1.4rem; background: #d71920; opacity: .22; }
+.portada-tvu .sello { color: #fff; border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); }
+.portada-tvu .sello svg { color: #ff5a60; }
+.portada-tvu .palabra-texto { background: none; color: #ff5a60; animation: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.portada-tvu .bajada { color: rgba(255, 255, 255, .78); }
+.portada-tvu .btn-principal { background: #d71920; border: 1px solid #ff5a60; color: #fff; }
+.portada-tvu .btn-principal:hover:not(:disabled) { background: #b0141a; }
+.portada-tvu .btn-vidrio { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .28); color: #fff; backdrop-filter: blur(10px); }
+.portada-tvu .btn-vidrio:hover { background: rgba(255, 255, 255, .16); }
+.portada-tvu .portada-contenido { flex: 1 1 32rem; }
+.portada-logo {
+  position: relative; z-index: 1; flex: 0 0 auto; display: grid; justify-items: center; gap: 1rem;
+  margin: 0 clamp(0rem, 4vw, 5rem) 0 0; padding: 2rem 2.25rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 28px; background: rgba(255, 255, 255, .06);
+  backdrop-filter: blur(14px); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55);
+  animation: subir 1s var(--ease-out) .3s both;
+}
+.portada-logo img { width: clamp(9rem, 16vw, 15rem); height: auto; animation: flotar-logo 6s ease-in-out infinite; }
+.portada-logo figcaption { display: inline-flex; align-items: center; gap: .5rem; color: rgba(255, 255, 255, .85); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.punto-vivo { width: .55rem; height: .55rem; border-radius: 50%; background: #ff3b42; animation: latido 1.6s ease-in-out infinite; }
+@keyframes flotar-logo { 50% { transform: translateY(-8px); } }
+@keyframes latido { 50% { opacity: .35; } }
+@media (max-width: 900px) { .portada-logo { display: none; } }
+.portada-tvu .portada-datos { background: rgba(10, 21, 48, .55); border-top-color: rgba(255, 255, 255, .1); }
+.portada-tvu .portada-datos dt { color: #ff5a60; }
+@media (prefers-reduced-motion: reduce) { .portada-logo img, .punto-vivo { animation: none; } }
+
+/* ---------- Secciones del inicio ---------- */
+.seccion { padding-top: clamp(1.25rem, 2.5vw, 2rem); padding-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.seccion-encabezado { margin-bottom: 1.1rem; }
+:root[data-tema="oscuro"] .seccion { background: var(--fondo); }
+.seccion:nth-of-type(odd) { background: var(--superficie-2); }
+.servicio-precio strong { font-size: 1.35rem; color: var(--marca); }
+.servicio-icono { background: color-mix(in srgb, var(--marca) 12%, transparent); color: var(--marca); }
+.servicio:nth-child(even) .servicio-icono { background: color-mix(in srgb, var(--acento) 12%, transparent); color: var(--acento); }
+.seccion-mas { margin-top: 1rem; text-align: center; }
+.proceso li:nth-child(even) > svg { color: var(--acento); }
+
+/* Redes del canal: tarjetas de vidrio con el color plano de cada red */
+.redes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: var(--separacion); max-width: 64rem; margin: 0 auto; width: 100%; }
+.red {
+  --c: var(--marca);
+  display: flex; align-items: center; gap: .9rem; padding: 1.1rem 1.2rem;
+  border: 1px solid var(--borde); border-radius: 16px; background: var(--vidrio); backdrop-filter: blur(10px);
+  transition: transform .25s var(--ease-out), border-color .25s ease;
+}
+.red:hover { transform: translateY(-3px); border-color: var(--c); }
+.red-icono { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; flex-shrink: 0; border-radius: 12px; background: var(--c); color: #fff; }
+.red-icono svg { width: 1.35rem; height: 1.35rem; }
+.red strong { display: block; }
+.red small { color: var(--texto-suave); }
+.red-flecha { margin-left: auto; width: 1rem; height: 1rem; color: var(--texto-tenue); }
+.red-facebook { --c: #1877f2; } .red-instagram { --c: #d62976; } .red-tiktok { --c: #111111; } .red-youtube { --c: #ff0000; }
+:root[data-tema="oscuro"] .red-tiktok { --c: #3a3a3a; }
+
+.contacto-tvu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; max-width: 72rem; margin: 0 auto; width: 100%; }
+.contacto-tvu h2 { margin: .55rem 0 .7rem; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem); text-transform: none; }
+.contacto-tvu p { color: var(--texto-suave); }
+.contacto-tvu .dato:hover { border-color: var(--marca); }
+@media (max-width: 860px) { .contacto-tvu { grid-template-columns: 1fr; } }
+
+.pagina-sitio { padding-top: 7.5rem; }
+/* Mismos costados que las secciones del inicio */
+.pagina-ancha { max-width: none; padding-left: clamp(1.25rem, 6vw, 7.5rem); padding-right: clamp(1.25rem, 6vw, 7.5rem); }
+
+.resultados { display: grid; gap: 1rem; }
+.resultados h2 { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; font-size: 1.05rem; }
+.resultados h2 svg { width: 1.15rem; height: 1.15rem; color: var(--marca); }
+mark { padding: 0 .1em; border-radius: 3px; background: color-mix(in srgb, var(--acento) 22%, transparent); color: inherit; }
+.lista-derecha { display: inline-flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+
+/* ---------- Pie: redes ---------- */
+.pie { background: #0a1530; }
+.pie-redes { display: flex; gap: .5rem; margin-top: 1.1rem; }
+.pie-redes a { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05); color: #fff; transition: background var(--transicion); }
+.pie-redes a:hover { background: var(--acento); border-color: var(--acento); }
+.pie-redes svg { width: 1.05rem; height: 1.05rem; }
+.pie-icono { color: rgba(255, 255, 255, .6); }
+.pie-icono.whatsapp { color: #25d366; }
+.pie-copia { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; }
+.pie-copia a { display: inline-flex; align-items: center; gap: .35rem; }
+.panel-pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .9rem clamp(1rem, 3vw, 2rem); border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: .8rem; }
+.panel-principal { display: flex; flex-direction: column; min-height: 100dvh; }
+.panel-contenido { flex: 1; }
+.topbar-rol { margin-left: .35rem; padding: .1rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--acento) 12%, transparent); color: var(--acento); font-size: .72rem; font-weight: 700; }
+
+/* ---------- Apariencia y accesibilidad (requisito 5) ---------- */
+.ajustes { position: relative; }
+.ajustes-panel {
+  position: absolute; top: calc(100% + .5rem); right: 0; z-index: 900;
+  display: grid; gap: .85rem; width: min(19rem, calc(100vw - 2rem)); padding: 1rem;
+  border: 1px solid var(--borde); border-radius: calc(var(--radio) + 4px);
+  background: var(--vidrio); backdrop-filter: blur(16px); box-shadow: var(--sombra-alta); color: var(--texto);
+  animation: aparecer .18s var(--ease-out);
+}
+.ajustes-grupo { border: 0; }
+.ajustes-grupo legend { float: left; width: 100%; padding: 0; margin-bottom: .4rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
+.ajustes-grupo div { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: .3rem; }
+.ajustes-grupo button {
+  display: inline-flex; flex-direction: column; align-items: center; gap: .2rem; padding: .5rem .3rem;
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio); background: var(--superficie); color: var(--texto-suave); font-size: .78rem; font-weight: 600;
+}
+.ajustes-grupo button svg { width: 1.05rem; height: 1.05rem; }
+.ajustes-grupo button:hover { border-color: var(--marca); color: var(--texto); }
+.ajustes-grupo button.activo { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+.ajustes-nota { color: var(--texto-tenue); font-size: .75rem; }
+
+/* ---------- Cotizador ---------- */
+.cotizador { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
+@media (max-width: 900px) { .cotizador { grid-template-columns: 1fr; } }
+.cotizador h2 { margin: .5rem 0 .75rem; font-size: 1.05rem; }
+.lista-servicios { display: grid; gap: .5rem; }
+.lista-servicios li { display: flex; align-items: center; gap: .75rem; padding: .75rem .9rem; border: 1px solid var(--borde); border-radius: var(--radio); transition: border-color var(--transicion), background var(--transicion); }
+.lista-servicios li.elegido { border-color: var(--marca); background: color-mix(in srgb, var(--marca) 6%, transparent); }
+.lista-servicios .casilla { flex: 1; align-items: flex-start; }
+.lista-servicios .casilla span { display: grid; }
+.lista-servicios small { color: var(--texto-suave); font-size: .8rem; }
+.lista-servicios .precio { font-weight: 700; white-space: nowrap; }
+.cantidad { display: inline-flex; align-items: center; gap: .4rem; }
+.cantidad button { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1px solid var(--borde-fuerte); }
+.cantidad button:hover { border-color: var(--marca); color: var(--marca); }
+.cantidad svg { width: .85rem; height: .85rem; }
+.resumen-cotizacion { position: sticky; top: calc(var(--topbar-alto) + 1rem); display: grid; gap: 1rem; }
+.opciones-pago { display: grid; gap: .5rem; }
+.opciones-pago button { display: flex; align-items: center; gap: .75rem; padding: .75rem; text-align: left; border: 1px solid var(--borde-fuerte); border-radius: var(--radio); }
+.opciones-pago button svg { width: 1.3rem; height: 1.3rem; color: var(--texto-tenue); }
+.opciones-pago button span { display: grid; }
+.opciones-pago button small { color: var(--texto-suave); font-size: .78rem; }
+.opciones-pago button.activo { border-color: var(--marca); background: color-mix(in srgb, var(--marca) 8%, transparent); }
+.opciones-pago button.activo svg { color: var(--marca); }
+.totales { display: grid; gap: .35rem; padding-top: .75rem; border-top: 1px dashed var(--borde-fuerte); }
+.totales div { display: flex; justify-content: space-between; }
+.totales dd { font-weight: 800; font-size: 1.15rem; color: var(--marca); }
+.btn-bloque { width: 100%; }
+
+/* Pago de una cuota */
+
+.metodo { display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem; border: 1px solid var(--borde-fuerte); border-radius: var(--radio); cursor: pointer; }
+.metodo span { display: grid; }
+.metodo small { color: var(--texto-suave); font-size: .8rem; }
+.metodo.activo { border-color: var(--marca); background: color-mix(in srgb, var(--marca) 8%, transparent); }
+.metodo input { accent-color: var(--marca); }
+.pago-listo { display: grid; justify-items: center; gap: .75rem; text-align: center; }
+.pago-listo > svg { width: 3rem; height: 3rem; color: var(--verde); }
+.qr-pago { width: min(16rem, 100%); margin: 0 auto; border-radius: 12px; background: #fff; padding: .5rem; }
+
+/* Detalle de cotización y plan de pagos */
+
+.ok { color: var(--verde); }
+.deuda { color: var(--acento); }
+.encabezado-pagina h1 { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+/* Solo tarjetas apiladas directamente en la página (en rejillas el espacio lo pone el gap) */
+section > .tarjeta + .tarjeta { margin-top: 1rem; }
+.tarjeta > h2 { margin-bottom: .75rem; font-size: 1.05rem; }
+.plan-cotizacion { display: grid; gap: .6rem; }
+.plan-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.plan-cabecera small { color: var(--texto-suave); }
+.barra-progreso { height: .5rem; border-radius: 999px; background: var(--borde); overflow: hidden; }
+.barra-progreso span { display: block; height: 100%; background: var(--verde); transition: width .6s var(--ease-out); }
+
+/* Estadísticas */
+.rejilla-graficos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1rem; margin-top: 1rem; }
+
+.fila-par { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: var(--espacio); }
+.fila-par > .tarjeta { margin-top: 0; }
+.barras { display: grid; gap: .55rem; }
+.barras li { display: grid; grid-template-columns: minmax(6rem, 38%) 1fr auto; align-items: center; gap: .6rem; font-size: .85rem; }
+.barras-etiqueta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texto-suave); }
+.barras-pista { height: .7rem; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+.barras-pista span { display: block; height: 100%; border-radius: inherit; transition: width .6s var(--ease-out); }
+.columnas { display: flex; align-items: flex-end; gap: .4rem; height: 12rem; padding-top: .5rem; overflow-x: auto; }
+.columna { display: grid; grid-template-rows: 1fr auto; flex: 1 0 2.2rem; height: 100%; gap: .3rem; text-align: center; }
+
+.columna small { font-size: .68rem; color: var(--texto-tenue); }
+
+.estadisticas .indicadores { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+
+/* Tablas: el código de la bitácora más chico */
+.tabla code { font-size: .75rem; }
+
+/* Modo oscuro: la barra lateral y el pie siguen en azul noche */
+:root[data-tema="oscuro"] .pie { background: #050a17; }
+
+/* ---------- Acceso: lado izquierdo azul noche plano (sin la aurora difuminada) con franjas como la portada ---------- */
+.acceso-lado { background: #0a1530; }
+.acceso-lado .aurora { display: none; }
+.acceso-lado::after { content: ''; position: absolute; right: -15%; bottom: 18%; width: 80%; height: 2.4rem; background: #d71920; opacity: .18; transform: rotate(-12deg); pointer-events: none; }
+.acceso-lado-texto h2 span { color: #ff5a60; }
+
+/* ---------- Celular: la barra queda en dos filas (logo + botones, buscador); el tamaño de letra pasa al panel ---------- */
+@media (max-width: 700px) {
+  .nav .grupo-tamano, .topbar .grupo-tamano { display: none; }
+  .nav-contenido { gap: .5rem; padding-top: .6rem; padding-bottom: .6rem; }
+  .nav .logo .logo-escudo { height: 2.2rem; }
+  .nav .logo-nombre strong { font-size: 1.05rem; }
+  .portada.portada-tvu { padding-top: 9rem; }
+  .pagina-sitio { padding-top: 9rem; }
+}
+
+/* ---------- Ubicación: mapa ilustrado con la tarjeta de vidrio encima ---------- */
+.ubicacion-tvu { max-width: 46rem; margin: 0 auto; min-height: 0; aspect-ratio: 981 / 552; }
+/* El mapa se ve igual de día y de noche (la base lo oscurecía en modo noche) */
+:root[data-tema="oscuro"] .ubicacion.ubicacion-tvu img { filter: none; }
+.ubicacion-tvu .ubicacion-tarjeta { width: min(18rem, calc(100% - 2rem)); padding: .8rem .9rem; background: var(--vidrio); border: 1px solid var(--vidrio-borde); backdrop-filter: blur(12px); }
+.ubicacion-tvu .dato-icono { background: color-mix(in srgb, var(--acento) 14%, transparent); color: var(--acento); }
+@media (max-width: 600px) { .ubicacion-tvu { aspect-ratio: auto; } }
+
+/* ---------- Íconos de redes a color (SVG vectoriales): solo el ícono, sin fondo ---------- */
+.icono-red { display: block; width: 100%; height: 100%; object-fit: contain; }
+.red-icono { background: none; padding: .2rem; }
+.pie-redes a { background: none; border: 0; padding: .2rem; }
+.pie-redes a:hover { background: none; transform: translateY(-2px); }
+.pie-icono { width: 1.25rem; height: 1.25rem; }
+.dato-icono.whatsapp { background: none; padding: .3rem; }
+/* TikTok es negro: sobre fondo oscuro (pie, modo noche) se usa su versión blanca */
+:root[data-tema="oscuro"] .icono-red[src$="/tiktok.svg"], .pie .icono-red[src$="/tiktok.svg"] { content: url(/img/redes/tiktok-blanco.svg); }
+
+/* ---------- Panel de apariencia: opciones como píldoras (ícono y texto en una línea) ---------- */
+.ajustes-grupo div { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ajustes-grupo button { flex-direction: row; flex: 1 1 auto; justify-content: center; gap: .35rem; padding: .4rem .8rem; border-radius: 999px; white-space: nowrap; }
+.ajustes-grupo button svg { width: .95rem; height: .95rem; }
+.ajustes-panel { width: min(21rem, calc(100vw - 2rem)); }
+.boton-tema { border-radius: 999px; }
+
+/* ---------- Portada: el texto a la izquierda (como al inicio) y el escudo más hacia el centro ---------- */
+.portada-logo { margin-right: clamp(0rem, 15.6vw, 20rem); }
+
+/* ---------- Páginas largas del panel (detalle de cotización, plan de pagos, estadísticas, inicio, cotizador):
+   se desplazan como página normal. Los listados siguen fijos con la tabla desplazándose por dentro. ---------- */
+.panel-contenido:has(> .pagina-libre) { overflow-y: auto; overscroll-behavior: contain; }
+.panel-contenido > section.pagina-libre { display: block; flex: none; min-height: auto; height: auto; }
+.pagina-libre .tabla-contenedor { max-height: none; }
+
+/* ---------- Formulario con vista previa a la derecha (material): campos en una columna, la vista con el mismo alto ---------- */
+.modal .formulario-con-vista .rejilla { grid-template-columns: 1fr; }
+.vista-lateral .vista-imagen { min-height: 0; height: 100%; object-fit: contain; background: var(--superficie-2); }
+.vista-video { background: #000; }
+
+/* ---------- Curva de ingresos: selector de período en píldoras, con el color del tema ---------- */
+.selector-periodo { border-radius: 999px; }
+.selector-periodo button { border-radius: 999px; }
+.selector-periodo button.activo { background: var(--marca); color: var(--sobre-marca); }
+.linea-punto { opacity: .8; }
+
+/* =========================================================
+   Espaciado uniforme de 9px entre componentes (tarjetas, indicadores, gráficos) en todo el sitio y el panel.
+   ========================================================= */
+:root { --espacio: 9px; }
+.sitio { --separacion: var(--espacio); }
+.indicadores, .dashboard-cuerpo, .rejilla-graficos, .cotizador, .perfil-rejilla, .perfil-columna, .redes, .contacto-datos, .lista-servicios, .opciones-pago, .resultados, .contacto-tvu { gap: var(--espacio); }
+.indicadores { margin-bottom: var(--espacio); }
+.rejilla-graficos { margin-top: 0; }
+section > .tarjeta + .tarjeta, .pagina-libre > .rejilla-graficos + .dashboard-cuerpo { margin-top: var(--espacio); }
+.pagina-libre > .indicadores + .dashboard-cuerpo { margin-top: 0; }
+.rejilla-graficos + .dashboard-cuerpo { margin-top: var(--espacio); }
+
+/* ---------- Reportes ---------- */
+.tipos-reporte { display: flex; flex-wrap: wrap; gap: var(--espacio); margin-bottom: var(--espacio); }
+.tipos-reporte button { padding: .45rem 1rem; border: 1px solid var(--borde-fuerte); border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--texto-suave); }
+.tipos-reporte button:hover { border-color: var(--marca); color: var(--texto); }
+.tipos-reporte button.activo { background: var(--marca); border-color: var(--marca); color: var(--sobre-marca); }
+.reporte-cabecera { display: flex; align-items: center; gap: .9rem; margin-bottom: .9rem; }
+.reporte-cabecera h2 { display: flex; align-items: center; gap: .45rem; margin-bottom: .2rem; font-size: 1.05rem; }
+.reporte-cabecera h2 svg { width: 1.1rem; height: 1.1rem; color: var(--marca); }
+.reporte-cabecera small { color: var(--texto-suave); }
+.reporte-cabecera img { width: 3rem; height: auto; }
+.tabla .derecha { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla tfoot td { border-top: 2px solid var(--borde-fuerte); background: var(--superficie-2); }
+.solo-imprimir { display: none; }
+
+/* Al imprimir (o "Guardar como PDF") solo sale la hoja del reporte, en blanco y negro legible */
+@media print {
+  .sidebar, .topbar, .panel-pie, .no-imprimir, .encabezado-pagina p, .saltar { display: none !important; }
+  .panel, .panel-principal, .panel-contenido { height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; display: block !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .hoja-reporte { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
+  .hoja-reporte .tabla-contenedor { max-height: none !important; overflow: visible !important; border: 0 !important; }
+  .hoja-reporte .tabla th, .hoja-reporte .tabla td { color: #000 !important; background: #fff !important; border-color: #999 !important; }
+  .solo-imprimir { display: block; }
+  .estado { border: 1px solid #999; color: #000 !important; background: none !important; }
+}
+
+/* ---------- Scraping: resultado de "Buscar en redes" ---------- */
+.resultado-busqueda { display: grid; gap: .2rem; padding: .75rem .9rem; border-radius: var(--radio); border: 1px solid color-mix(in srgb, var(--marca) 35%, var(--borde)); background: color-mix(in srgb, var(--marca) 8%, transparent); }
+.resultado-busqueda small { color: var(--texto-suave); }
+
+/* ---------- Encabezado de página: los botones siempre a la derecha, aunque el título baje de línea ---------- */
+.encabezado-pagina > div:first-child { flex: 1 1 22rem; min-width: 0; }
+.encabezado-pagina > .herramientas { margin-left: auto; justify-content: flex-end; }
+
+/* ---------- Nueva cotización: la página no se desplaza; solo la lista de servicios tiene su propio scroll ---------- */
+.panel-contenido > .pagina-cotizador { justify-content: flex-start; }
+.pagina-cotizador > .cotizador { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.pagina-cotizador .cotizador > .tarjeta:first-child { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.pagina-cotizador .lista-servicios { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: .25rem; }
+.pagina-cotizador .resumen-cotizacion { align-self: start; position: static; }
+@media (max-width: 900px) {   /* en celular sí se desplaza la página entera */
+  .panel-contenido:has(> .pagina-cotizador) { overflow-y: auto; }
+  .panel-contenido > .pagina-cotizador { display: block; height: auto; }
+  .pagina-cotizador .lista-servicios { overflow: visible; }
+}
+
+/* ---------- Torta completa (Método de cobro): sin hueco central; el total va debajo ---------- */
+.torta-llena::before { content: none; }
+.torta-total { font-size: .95rem; }
+
+/* Leyenda: el cuadrito va a la altura del nombre, no centrado entre las dos líneas */
+.leyenda li { align-items: flex-start; }
+.leyenda i { margin-top: .3em; }
+
+/* Perfil compacto: sin tarjeta "Cuenta" (datos en la cabecera) y sin scroll */
+.perfil-desde { background: color-mix(in srgb, var(--texto-tenue) 14%, transparent); color: var(--texto-suave); }
+
+/* ---------- Carga en modo esqueleto (reemplaza al círculo que gira) ---------- */
+.esqueleto { display: grid; gap: var(--espacio); padding: .25rem 0; }
+.esqueleto-fila { display: grid; grid-template-columns: 2fr 3fr 1fr; gap: var(--espacio); align-items: center;
+  padding: .7rem .9rem; border: 1px solid var(--borde); border-radius: var(--radio, 10px); background: var(--superficie, transparent); }
+.esqueleto-fila span { height: .75rem; border-radius: 99px; background: var(--texto-tenue); opacity: .18; animation: latir 1.3s ease-in-out infinite; }
+.esqueleto-fila span:nth-child(2) { width: 70%; animation-delay: .15s; }
+.esqueleto-fila span:nth-child(3) { animation-delay: .3s; }
+.esqueleto-fila:nth-child(even) span:nth-child(2) { width: 50%; }
+@keyframes latir { 50% { opacity: .08; } }
+@media (prefers-reduced-motion: reduce) { .esqueleto-fila span { animation: none; } }
+
+/* ---------- Selector de fecha y hora propio (reemplaza al calendario nativo) ---------- */
+/* Panel tipo vidrio, días redondos, seleccionados translúcidos (sin azul sólido) y "hoy" con un punto */
+.fecha-panel { max-height: none; padding: .9rem; gap: .75rem; border-radius: 16px;
+  background: color-mix(in srgb, var(--superficie) 88%, transparent); backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid color-mix(in srgb, var(--texto) 10%, transparent); }
+.fecha-cuerpo { display: flex; gap: .9rem; }
+.fecha-calendario { flex: 1; min-width: 0; }
+.fecha-cabecera { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.fecha-cabecera strong { font-size: .95rem; font-weight: 600; letter-spacing: .01em; }
+.fecha-cabecera button, .fecha-dias button, .fecha-hora button, .fecha-pie button {
+  border: none; background: transparent; color: var(--texto); cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease, transform .1s ease; }
+.fecha-cabecera button { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--texto-suave); }
+.fecha-cabecera button:hover { background: color-mix(in srgb, var(--texto) 8%, transparent); color: var(--texto); }
+.fecha-cabecera svg { width: 1.05rem; height: 1.05rem; }
+.fecha-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.fecha-semana { padding: .35rem 0; text-align: center; font-size: .68rem; font-weight: 600; letter-spacing: .06em; color: var(--texto-tenue); text-transform: uppercase; }
+.fecha-dias button { position: relative; aspect-ratio: 1; min-height: 2.1rem; border-radius: 50%; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.fecha-dias button:hover:not(:disabled):not(.marcada) { background: color-mix(in srgb, var(--texto) 7%, transparent); }
+.fecha-dias button:active:not(:disabled) { transform: scale(.94); }
+.fecha-dias button.otro-mes { color: var(--texto-tenue); opacity: .45; }
+.fecha-dias button.hoy { color: var(--marca); font-weight: 700; }
+.fecha-dias button.hoy::after { content: ''; position: absolute; left: 50%; bottom: 18%; width: 4px; height: 4px; border-radius: 50%; background: currentColor; transform: translateX(-50%); }
+.fecha-dias button.marcada, .fecha-hora button.marcada {
+  background: color-mix(in srgb, var(--marca) 20%, transparent); color: var(--marca); font-weight: 700; opacity: 1; }
+.fecha-dias button:disabled { opacity: .2; cursor: not-allowed; }
+.fecha-hora { display: flex; gap: .1rem; padding-left: .6rem; border-left: 1px solid color-mix(in srgb, var(--texto) 8%, transparent); }
+.fecha-hora > div { display: flex; flex-direction: column; gap: 3px; width: 2.4rem; max-height: 16.5rem; overflow-y: auto; scrollbar-width: none; }
+.fecha-hora > div::-webkit-scrollbar { display: none; }
+.fecha-hora button { flex-shrink: 0; padding: .4rem 0; border-radius: 999px; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--texto-suave); }
+.fecha-hora button:hover:not(.marcada) { background: color-mix(in srgb, var(--texto) 7%, transparent); color: var(--texto); }
+.fecha-pie { display: flex; justify-content: space-between; align-items: center; padding-top: .65rem; border-top: 1px solid color-mix(in srgb, var(--texto) 8%, transparent); }
+.fecha-pie button { padding: .4rem .85rem; border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--texto-suave); }
+.fecha-pie button:hover { background: color-mix(in srgb, var(--texto) 8%, transparent); color: var(--texto); }
+.fecha-pie .fecha-listo { background: color-mix(in srgb, var(--marca) 18%, transparent); color: var(--marca); }
+.fecha-pie .fecha-listo:hover { background: color-mix(in srgb, var(--marca) 28%, transparent); color: var(--marca); }
+.fecha-dias button:focus-visible, .fecha-hora button:focus-visible, .fecha-pie button:focus-visible, .fecha-cabecera button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--marca) 70%, transparent); outline-offset: 1px; }
+/* En el filtro de fechas del encabezado: solo el texto */
+.fecha-simple { min-width: 6.6rem; padding: .3rem 0; border: none; background: transparent; font-size: .85rem; color: var(--texto); cursor: pointer; text-align: center; }
+.fecha-simple.vacia .selector-vacio { color: var(--texto-tenue); }
+.filtro-fechas .fecha-simple { width: auto; height: auto; display: inline; border-radius: 0; }
+.filtro-fechas .fecha-simple:hover { color: var(--marca); background: transparent; }
+@media (max-width: 575px) { .fecha-hora > div { width: 2.5rem; } .filtro-fechas .fecha-simple { flex: 1; } }
+
+/* QR de pago grande, con solo el monto debajo */
+.qr-grande { width: min(25rem, 100%); padding: .75rem; }
+.qr-monto { display: grid; gap: .1rem; margin: 0; }
+.qr-monto span { color: var(--texto-suave); font-size: .9rem; }
+.qr-monto strong { font-size: 1.6rem; }
+
+/* Cotizador: servicios elegidos junto al total */
+.elegidos { display: grid; gap: .3rem; margin: var(--espacio) 0 0; padding: 0; list-style: none; font-size: .85rem; }
+.elegidos li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .5rem; }
+.elegidos li span:first-child { color: var(--texto-suave); }
+.elegidos button { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: none; border-radius: 6px; background: transparent; color: var(--texto-tenue); cursor: pointer; }
+.elegidos button:hover { color: var(--rojo); background: color-mix(in srgb, var(--rojo) 10%, transparent); }
+.elegidos button svg { width: .85rem; height: .85rem; }
+
+/* Pago QR confirmado: el QR se achica y desaparece, y entra un check verde que se dibuja */
+.qr-saliendo { animation: qr-salir .4s var(--ease-out) forwards; }
+@keyframes qr-salir { to { opacity: 0; transform: scale(.85); } }
+.pago-confirmado { display: grid; justify-items: center; gap: .5rem; padding: 1.5rem 0 1rem; text-align: center; animation: aparecer .3s var(--ease-out); }
+.pago-confirmado svg { width: 6rem; height: 6rem; fill: none; stroke: var(--verde); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pago-confirmado circle { fill: color-mix(in srgb, var(--verde) 12%, transparent); stroke-dasharray: 151; stroke-dashoffset: 151; animation: trazar .6s var(--ease-out) forwards; }
+.pago-confirmado path { stroke-width: 4; stroke-dasharray: 36; stroke-dashoffset: 36; animation: trazar .35s var(--ease-out) .5s forwards; }
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+.pago-confirmado strong { font-size: 1.35rem; color: var(--verde); }
+.pago-confirmado span { color: var(--texto-suave); font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) {
+  .qr-saliendo, .pago-confirmado { animation: none; }
+  .pago-confirmado circle, .pago-confirmado path { animation: none; stroke-dashoffset: 0; }
+}
+
+/* Detalle con vista previa (material): datos a la izquierda, imagen o video a la derecha */
+.detalle-con-vista .detalles { grid-template-columns: 1fr 1fr; align-content: start; }
+.detalle-con-vista .vista-lateral { min-height: 16rem; max-height: 24rem; display: flex; }
+.fecha-pie-derecha { display: flex; gap: .35rem; }
+/* Hora y minutos siempre a la misma altura: espacio arriba/abajo para poder centrar cualquier valor, e imán al centro al desplazar */
+.fecha-hora > div { padding-block: calc(8.25rem - 1rem); scroll-snap-type: y mandatory; scroll-padding-block: calc(8.25rem - 1rem); }
+.fecha-hora button { scroll-snap-align: center; }
+/* Métricas: tabla compacta (sin alto mínimo), ayuda a la izquierda y el botón a la derecha */
+.metricas-tabla { min-height: 0; }
+.metricas-tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.metricas-tabla td { white-space: nowrap; }
+.metricas-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-top: 1rem; }
+.metricas-pie > :first-child { order: 2; }
+.metricas-pie .ayuda { flex: 1 1 14rem; }
+.metricas-pie > .btn { margin-left: auto; }
+.metricas-tabla { overflow-x: visible; } .metricas-tabla .tabla th, .metricas-tabla .tabla td { padding-inline: .75rem; }
+
+/* Contrato como una sola hoja: secciones separadas por líneas finas */
+.hoja-contrato { display: grid; padding: 0; }
+.hoja-seccion { padding: 1.35rem 1.5rem; }
+.hoja-seccion + .hoja-seccion { border-top: 1px solid var(--borde); }
+.hoja-seccion > h2, .hoja-resumen h2 { margin-bottom: .75rem; }
+.hoja-resumen { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1.5rem; align-items: start; }
+.hoja-totales { display: grid; gap: .9rem; margin: 0; padding-left: 1.5rem; border-left: 1px solid var(--borde); }
+.hoja-totales dt { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-suave); }
+.hoja-totales dd { margin: 0; font-size: 1.45rem; font-weight: 700; }
+.hoja-totales .ok { color: var(--verde); }
+.hoja-totales .deuda { color: var(--rojo); }
+.hoja-contrato .tabla-contenedor { min-height: 0; }
+@media (max-width: 760px) {
+  .hoja-resumen { grid-template-columns: 1fr; }
+  .hoja-totales { grid-template-columns: repeat(3, 1fr); padding: 1rem 0 0; border-left: none; border-top: 1px solid var(--borde); }
+  .hoja-seccion { padding: 1.1rem 1rem; }
+}
+
+/* ---------- Notificaciones (campanita del panel) ---------- */
+.notificaciones { position: relative; }
+.boton-campana { position: relative; }
+.campana-contador { position: absolute; top: -.35rem; right: -.4rem; min-width: 1.1rem; height: 1.1rem; padding: 0 .28rem;
+  display: grid; place-items: center; border-radius: 999px; background: var(--rojo); color: #fff; font-size: .65rem; font-weight: 700;
+  box-shadow: 0 0 0 2px var(--fondo); }
+.notificaciones-panel { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 900; width: min(23rem, calc(100vw - 2rem));
+  border: 1px solid var(--borde); border-radius: calc(var(--radio) + 4px); background: var(--superficie);
+  box-shadow: var(--sombra-alta); color: var(--texto); animation: aparecer .18s var(--ease-out); overflow: hidden; }
+.notificaciones-panel header { display: flex; justify-content: space-between; align-items: baseline; padding: .8rem 1rem; border-bottom: 1px solid var(--borde); }
+.notificaciones-panel header small { color: var(--marca); font-weight: 600; }
+.notificaciones-panel .aviso-vacio { margin: 1rem; }
+.notificaciones-panel ul { max-height: min(24rem, 70vh); overflow-y: auto; margin: 0; padding: .35rem; list-style: none; }
+.notificacion { display: flex; gap: .7rem; width: 100%; padding: .65rem; border: none; border-radius: 10px; background: transparent;
+  color: var(--texto); text-align: left; cursor: pointer; }
+.notificacion:hover { background: color-mix(in srgb, var(--texto) 6%, transparent); }
+.notificacion.nueva { background: color-mix(in srgb, var(--marca) 9%, transparent); }
+.notificacion-icono { display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--marca) 14%, transparent); color: var(--marca); }
+.notificacion-icono svg { width: 1rem; height: 1rem; }
+.tipo-aprobada .notificacion-icono, .tipo-material_aprobado .notificacion-icono, .tipo-publicada .notificacion-icono { background: color-mix(in srgb, var(--verde) 14%, transparent); color: var(--verde); }
+.tipo-material_rechazado .notificacion-icono { background: color-mix(in srgb, var(--rojo) 14%, transparent); color: var(--rojo); }
+.notificacion-texto { display: grid; gap: .1rem; min-width: 0; }
+.notificacion-texto strong { font-size: .86rem; }
+.notificacion-texto small { color: var(--texto-suave); font-size: .8rem; overflow-wrap: anywhere; }
+.notificacion-texto em { font-style: normal; font-size: .72rem; color: var(--texto-tenue); }
+.panel-pie > span:only-child { margin-left: auto; }
+
+/* Contrato sin pagar: aviso de por qué aún no se sube material ni se programa */
+.aviso-bloqueo { display: flex; align-items: center; gap: .5rem; margin: 0 0 .75rem; padding: .65rem .85rem; border-radius: 10px;
+  background: color-mix(in srgb, var(--ambar) 12%, transparent); color: var(--ambar); font-size: .86rem; font-weight: 600; }
+.aviso-bloqueo svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+/* Contrato: todas las tablas como la de Servicios (sin caja con borde; la hoja ya separa con líneas) */
+.hoja-contrato .tabla-contenedor { border: none; border-radius: 0; background: transparent; box-shadow: none; }
+
+/* Contrato: títulos, textos y la barra alineados con el texto de las tablas (las celdas tienen 1rem de margen) */
+.hoja-seccion:not(.hoja-resumen) > :not(.tabla-contenedor):not(.tabla), .hoja-resumen > div > h2 { margin-inline: 1rem; }
+.hoja-seccion > small.ayuda { display: block; }
+/* Barra de avance de las publicaciones: más delgada y en verde translúcido, de bordes nítidos */
+.hoja-contrato .barra-progreso { height: .3rem; background: color-mix(in srgb, var(--texto) 8%, transparent); }
+.hoja-contrato .barra-progreso span { background: color-mix(in srgb, var(--verde) 60%, transparent); }
+/* Títulos de las secciones del contrato: a mitad de camino entre el borde y el texto de las tablas */
+.hoja-seccion:not(.hoja-resumen) > h2:not(.tabla-contenedor):not(.tabla), .hoja-resumen > div > h2 { margin-inline: .5rem; }   /* misma prioridad que la regla general de arriba, para ganarle */

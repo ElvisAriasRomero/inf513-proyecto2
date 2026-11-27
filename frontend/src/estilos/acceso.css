@@ -1,0 +1,212 @@
+/* =========================================================
+   Acceso: Ingresar / Crear cuenta / Activar
+   Lado izquierdo: aurora naranja que se mueve despacio sobre azul noche.
+   Lado derecho: pestañas con indicador deslizante y campos que entran en cascada.
+   ========================================================= */
+.acceso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  min-height: 100dvh;
+  background: var(--fondo);
+}
+
+/* ---------- Lado de la marca ---------- */
+.acceso-lado {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  background: #070b14;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.aurora { position: absolute; inset: -20%; z-index: -2; filter: blur(70px); opacity: .9; }
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: flotar 22s var(--ease-in-out, ease-in-out) infinite alternate;
+}
+.aurora span:nth-child(1) { width: 46%; height: 46%; left: 8%; top: 12%; background: var(--marca); opacity: .55; }
+.aurora span:nth-child(2) { width: 40%; height: 40%; right: 6%; top: 38%; background: var(--marca-brillo); opacity: .45; animation-duration: 26s; animation-delay: -6s; }
+.aurora span:nth-child(3) { width: 34%; height: 34%; left: 30%; bottom: 4%; background: #7c2d12; opacity: .7; animation-duration: 30s; animation-delay: -12s; }
+
+@keyframes flotar {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(6%, -8%) scale(1.12); }
+  100% { transform: translate(-6%, 6%) scale(.94); }
+}
+
+.rejilla-puntos {
+  position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, .13) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 70%);
+}
+
+.acceso-lado-logo { width: fit-content; animation: entrar .7s var(--ease-out) both; }
+.acceso-lado-logo .logo img { height: 3.1rem; }
+.acceso-lado-texto { max-width: 30rem; }
+.acceso-lado-ante { margin-bottom: .9rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #ff5a60; animation: entrar .8s var(--ease-out) .06s both; }
+.acceso-lado-texto h2 {
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-transform: none;   /* solo la primera letra en mayúscula */
+  animation: entrar .8s var(--ease-out) .12s both;
+}
+.acceso-lado-texto h2 span { color: #ff5a60; }   /* Ventajas: lista ordenada con ícono, título y una línea; separadas por un filete fino */
+.acceso-lado-texto ul { display: grid; margin-top: 2.25rem; border-top: 1px solid rgba(255, 255, 255, .1); }
+.acceso-lado-texto li {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  font-size: .9rem; line-height: 1.4;
+  color: rgba(255, 255, 255, .7);
+  animation: entrar .7s var(--ease-out) both;
+}
+.acceso-lado-texto li strong { display: block; margin-bottom: .1rem; font-size: .95rem; font-weight: 600; color: #fff; }
+.acceso-lado-icono {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: var(--marca-brillo);
+}
+.acceso-lado-icono svg { width: 1.15rem; height: 1.15rem; }
+.acceso-lado-pie { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: rgba(255, 255, 255, .5); }
+
+/* ---------- Lado del formulario ---------- */
+.acceso-principal { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; padding: 1.25rem clamp(1.25rem, 5vw, 3.5rem) 2.5rem; }
+/* Fondo del lado del formulario: trama de puntos (sin resplandores) */
+.acceso-principal::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--texto) 16%, transparent) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 0%, transparent 80%);
+}
+.acceso-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.volver { display: inline-flex; align-items: center; gap: .35rem; font-size: .88rem; }
+.volver svg { transition: transform .2s var(--ease-out); }
+.volver:hover svg { transform: translateX(-3px); }
+
+.acceso-caja { width: 100%; max-width: 27rem; margin: auto; padding-top: 2rem; }
+.acceso-logo { display: none; margin-bottom: 1.75rem; }
+.acceso-caja h1 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); letter-spacing: -.02em; text-transform: none; }   /* aquí solo la primera letra en mayúscula */
+.acceso-titulo-solo { margin-bottom: 1.6rem; }
+.acceso-sub { margin: .35rem 0 1.6rem; color: var(--texto-suave); }
+.acceso-caja .rejilla { grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .9rem 1rem; }
+.acceso-pie { text-align: center; font-size: .88rem; color: var(--texto-suave); }
+.acceso-caja button.enlace { padding: 0; font: inherit; font-weight: 600; cursor: pointer; }
+
+.casilla.terminos { align-items: flex-start; font-size: .86rem; line-height: 1.45; color: var(--texto-suave); }
+.casilla.terminos input { margin-top: .15rem; flex-shrink: 0; }
+
+/* Pestañas con indicador que se desliza */
+.pestanas {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: .3rem;
+  margin-bottom: 2rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--texto) 6%, transparent);
+  animation: entrar .5s var(--ease-out) both;
+}
+.pestanas button {
+  position: relative; z-index: 1;
+  padding: .6rem .5rem;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--texto-suave);
+  transition: color .3s ease;
+}
+.pestanas button[aria-selected="true"] { color: var(--texto); }
+.pestanas-indicador {
+  position: absolute; top: .3rem; bottom: .3rem; left: .3rem;
+  width: calc(50% - .3rem);
+  border-radius: 9px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  transition: transform .45s var(--ease-out);
+}
+.pestanas-indicador::after {
+  content: '';
+  position: absolute; left: 30%; right: 30%; bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--degradado-marca);
+}
+.pestanas[data-activa="registro"] .pestanas-indicador { transform: translateX(100%); }
+
+/* Cambio de formulario: entra con un leve deslizamiento; los campos, en cascada */
+.acceso-panel { animation: panel .45s var(--ease-out) both; }
+.acceso-panel .formulario > *, .acceso-panel .rejilla > * { animation: entrar .5s var(--ease-out) backwards; }   /* backwards: no pisa el estilo de botón deshabilitado */
+.acceso-panel .rejilla > :nth-child(1) { animation-delay: .05s; }
+.acceso-panel .rejilla > :nth-child(2) { animation-delay: .1s; }
+.acceso-panel .rejilla > :nth-child(3) { animation-delay: .15s; }
+.acceso-panel .rejilla > :nth-child(4) { animation-delay: .2s; }
+.acceso-panel .formulario > :nth-last-child(3) { animation-delay: .22s; }
+.acceso-panel .formulario > :nth-last-child(2) { animation-delay: .28s; }
+.acceso-panel .formulario > :last-child { animation-delay: .34s; }
+
+@keyframes panel { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Campos: foco con anillo naranja suave */
+.acceso .entrada { min-height: 2.85rem; border-radius: 10px; background: var(--superficie); }
+/* Foco suave: borde naranja atenuado y un halo muy leve (sin efecto neón) */
+.acceso .entrada:focus { border-color: color-mix(in srgb, var(--marca) 65%, var(--borde-fuerte)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--marca) 9%, transparent); }
+.acceso .btn-grande { border-radius: 10px; }
+
+/* Confirmación del registro */
+
+.confirmacion .check {
+  display: grid; place-items: center;
+  width: 4.2rem; height: 4.2rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--marca) 14%, transparent);
+  color: var(--marca);
+  animation: latido 2.4s ease-in-out infinite;
+}
+.confirmacion .check svg { width: 1.9rem; height: 1.9rem; }
+@keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--marca) 30%, transparent); } 50% { box-shadow: 0 0 0 14px transparent; } }
+
+@media (max-width: 900px) {
+  .acceso { grid-template-columns: 1fr; }
+  .acceso-lado { display: none; }
+  .acceso-logo { display: inline-flex; }
+}
+
+/* =========================================================
+   Contraseña con botón para mostrarla
+   ========================================================= */
+.entrada-con-boton { position: relative; }
+.entrada-con-boton .entrada { padding-right: 2.75rem; }
+.entrada-con-boton button {
+  position: absolute; top: 50%; right: .35rem;
+  display: grid; place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  transform: translateY(-50%);
+  border-radius: 8px;
+  color: var(--texto-tenue);
+}
+.entrada-con-boton button:hover { color: var(--texto); background: color-mix(in srgb, var(--texto) 6%, transparent); }
+.entrada-con-boton svg { width: 1.05rem; height: 1.05rem; }
+
+/* Texto legal (términos y privacidad) */
+.texto-legal { display: grid; gap: .75rem; font-size: .92rem; color: var(--texto-suave); }
+.texto-legal h3 { margin-top: .6rem; font-size: 1rem; color: var(--texto); }
+.texto-legal ul { display: grid; gap: .35rem; padding-left: 1.1rem; list-style: disc; }
+.legal-fecha { font-size: .8rem; color: var(--texto-tenue); }
+
+/* Pantalla fija también en el acceso: solo el lado del formulario se desplaza si no cabe */
+.acceso { height: 100dvh; min-height: 0; overflow: hidden; }
+.acceso-principal { min-height: 0; overflow-y: auto; }

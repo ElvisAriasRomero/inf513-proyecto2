@@ -1,0 +1,62 @@
+/* ---------- Jóvenes: Outfit, más redondeado, rojo más presente, vidrio ---------- */
+:root[data-estilo="jovenes"] {
+  --fuente: 'Outfit', system-ui, sans-serif;
+  --fuente-titulo: 'Outfit', system-ui, sans-serif;
+  --titulo-mayus: none;
+  --radio: 14px;
+  --radio-boton: 999px;
+  --marca: #2251e0;
+  --acento: #e11d2e;
+  --fondo: #eef0f4;
+}
+:root[data-estilo="jovenes"][data-tema="oscuro"] { --marca: #6d96ff; --acento: #ff4d5a; --fondo: #05070d; }
+:root[data-estilo="jovenes"] .tarjeta,
+:root[data-estilo="jovenes"] .modal { border-radius: 18px; }
+
+/* ---------- Niños: Baloo 2, letra un poco más grande, bordes muy redondos, azul y rojo vivos ---------- */
+:root[data-estilo="ninos"] {
+  --fuente: 'Baloo 2', 'Comic Sans MS', system-ui, sans-serif;
+  --fuente-titulo: 'Baloo 2', system-ui, sans-serif;
+  --titulo-mayus: none;
+  --radio: 20px;
+  --radio-boton: 999px;
+  --marca: #2563eb;
+  --marca-fuerte: #1d4ed8;
+  --acento: #ef4444;
+  --fondo: #eaf1ff;
+  --superficie-2: #f3f7ff;
+  --borde: #d3e0fb;
+  --borde-fuerte: #b7cbf5;
+}
+:root[data-estilo="ninos"][data-tema="oscuro"] {
+  --marca: #7aa2ff; --acento: #ff6b6b; --fondo: #0a1024; --superficie: #121a33; --superficie-2: #0e1530; --borde: #22305a; --borde-fuerte: #2f3f70;
+}
+:root[data-estilo="ninos"][data-tamano="pequeno"] { font-size: 15px; }
+:root[data-estilo="ninos"][data-tamano="normal"] { font-size: 17px; }
+:root[data-estilo="ninos"][data-tamano="grande"] { font-size: 20px; }
+:root[data-estilo="ninos"] .tarjeta,
+:root[data-estilo="ninos"] .modal { border-radius: 24px; border-width: 2px; }
+:root[data-estilo="ninos"] .btn { font-weight: 700; }
+
+/* ---------- Alto contraste (accesibilidad): blanco/negro puro, bordes marcados, sin transparencias ---------- */
+:root[data-contraste="alto"] {
+  --fondo: #ffffff; --superficie: #ffffff; --superficie-2: #ffffff; --entrada: #ffffff;
+  --texto: #000000; --texto-suave: #000000; --texto-tenue: #222222;
+  --borde: #000000; --borde-fuerte: #000000;
+  --marca: #0033b3; --marca-fuerte: #002080; --acento: #b3000a; --rojo: #b3000a; --azul: #0033b3;
+  --vidrio: #ffffff; --vidrio-borde: #000000;
+}
+:root[data-contraste="alto"][data-tema="oscuro"] {
+  --fondo: #000000; --superficie: #000000; --superficie-2: #000000; --entrada: #000000;
+  --texto: #ffffff; --texto-suave: #ffffff; --texto-tenue: #dddddd;
+  --borde: #ffffff; --borde-fuerte: #ffffff;
+  --marca: #ffd400; --marca-fuerte: #ffe14d; --sobre-marca: #000000; --acento: #ff6b6b; --rojo: #ff6b6b; --azul: #9ec1ff;
+  --vidrio: #000000; --vidrio-borde: #ffffff;
+}
+:root[data-contraste="alto"] * { backdrop-filter: none !important; text-shadow: none !important; }
+:root[data-contraste="alto"] a:not(.btn) { text-decoration: underline; }
+:root[data-contraste="alto"] .tarjeta, :root[data-contraste="alto"] .entrada { border-width: 2px; }
+:root[data-contraste="alto"] :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+/* Títulos: en adultos van en mayúsculas; en niños y jóvenes, normales */
+h1, h2, h3, h4 { text-transform: var(--titulo-mayus); }

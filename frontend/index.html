@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Canal 11 TVU - UAGRM: publicidad en TV abierta y redes sociales. Cotiza, paga en línea y sigue tus pautas." />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Hanken Grotesk: adultos · Outfit: jóvenes · Baloo 2: niños -->
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Canal 11 TVU · Publicidad</title>
+    <script>
+      // Aplica las preferencias antes de pintar (evita el parpadeo). Ver src/contexto/preferencias.ts
+      history.scrollRestoration = 'manual';
+      (function () {
+        var r = document.documentElement, leer = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var modo = leer('tvu_modo') || 'auto', h = new Date().getHours();
+        r.dataset.tema = modo === 'auto' ? (h >= 7 && h < 19 ? 'claro' : 'oscuro') : modo;
+        r.dataset.estilo = leer('tvu_estilo') || 'adultos';
+        r.dataset.tamano = leer('tvu_tamano') || 'normal';
+        r.dataset.contraste = leer('tvu_contraste') || 'normal';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

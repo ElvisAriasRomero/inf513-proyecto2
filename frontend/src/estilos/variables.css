@@ -1,0 +1,111 @@
+/* =========================================================
+   Variables de diseño · Canal 11 TVU - UAGRM
+   Azul, gris y rojo, colores planos (sin degradados). Los efectos modernos son transparencias (vidrio).
+   Día por defecto · noche con data-tema="oscuro" (automático según la hora del visitante)
+   Público: data-estilo="ninos | jovenes | adultos" (estilos/temas.css)
+   Accesibilidad: data-tamano="pequeno | normal | grande" y data-contraste="alto"
+   ========================================================= */
+:root {
+  /* Marca: azul del logo; rojo como acento. --sobre-marca = texto encima de un relleno de marca */
+  --marca: #1747c8;
+  --marca-fuerte: #10349a;
+  --marca-brillo: #3b6cf0;
+  --degradado-marca: var(--marca);
+  --sobre-marca: #ffffff;
+  --acento: #d71920;
+  --acento-fuerte: #b0141a;
+  --sobre-acento: #ffffff;
+  --navy: #0a1530;
+
+  /* Acciones */
+  --naranja: #1747c8;        /* editar (azul de marca) */
+  --rojo: #d71920;           /* eliminar */
+  --azul: #1747c8;           /* ver */
+  --celeste: #0ea5e9;        /* buscar */
+  --amarillo: #d71920;       /* registro: rojo del logo */
+  --amarillo-hover: #b0141a;
+  --verde: #16a34a;
+  --ambar: #d97706;
+  --violeta: #6d28d9;
+
+  /* Superficies: grises fríos */
+  --fondo: #f1f3f6;
+  --superficie: #ffffff;
+  --superficie-2: #f7f8fa;
+  --texto: #0f172a;
+  --texto-suave: #4b5563;
+  --texto-tenue: #8a94a6;
+  --borde: #e2e6ec;
+  --borde-fuerte: #cdd3dc;
+  --entrada: #ffffff;
+  --sombra: 0 1px 2px rgba(15, 23, 42, .06), 0 6px 18px rgba(15, 23, 42, .06);
+  --sombra-alta: 0 16px 48px rgba(15, 23, 42, .22);
+  --velo: rgba(10, 21, 48, .55);
+  --vidrio: rgba(255, 255, 255, .72);
+  --vidrio-borde: rgba(255, 255, 255, .55);
+
+  /* Barra lateral: azul noche sólido */
+  --menu-fondo: #0a1530;
+  --menu-texto: rgba(255, 255, 255, .8);
+
+  --scroll: rgba(100, 116, 139, .28);
+  --scroll-hover: rgba(100, 116, 139, .5);
+
+  --radio: 8px;
+  --radio-boton: 6px;
+  --fuente: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-titulo: 'Hanken Grotesk', system-ui, sans-serif;
+  --titulo-mayus: uppercase;
+
+  --sidebar-ancho: 16rem;
+  --sidebar-mini: 4.5rem;
+  --topbar-alto: 3.75rem;
+  --transicion: .2s ease;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --margen: clamp(1rem, 3vw, 2.5rem);
+
+  color-scheme: light;
+}
+
+:root[data-tema="oscuro"] {
+  --fondo: #070b14;
+  --superficie: #0f1522;
+  --superficie-2: #0b111c;
+  --texto: #e6e9ef;
+  --texto-suave: #a3adbf;
+  --texto-tenue: #64708a;
+  --borde: #1c2433;
+  --borde-fuerte: #2a3446;
+  --entrada: #0b111c;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .35);
+  --sombra-alta: 0 16px 48px rgba(0, 0, 0, .6);
+  --velo: rgba(0, 0, 0, .7);
+  --vidrio: rgba(15, 21, 34, .7);
+  --vidrio-borde: rgba(255, 255, 255, .08);
+  --marca: #5b8cff;
+  --marca-fuerte: #3d72f5;
+  --marca-brillo: #8aaeff;
+  --sobre-marca: #06102a;
+  --acento: #f0484e;
+  --acento-fuerte: #d71920;
+  --azul: #5b8cff;
+  --naranja: #5b8cff;
+  --rojo: #f0484e;
+  --amarillo: #e23238;
+  --amarillo-hover: #c8232a;
+  --celeste: #38bdf8;
+  --menu-fondo: #050a17;
+  --scroll: rgba(148, 163, 184, .2);
+  --scroll-hover: rgba(148, 163, 184, .4);
+  color-scheme: dark;
+}
+
+:root[data-tamano="pequeno"] { font-size: 14px; }
+:root[data-tamano="normal"] { font-size: 16px; }
+:root[data-tamano="grande"] { font-size: 19px; }
+
+@media (max-width: 380px) {
+  :root[data-tamano="normal"] { font-size: 15px; }
+  :root[data-tamano="grande"] { font-size: 17px; }
+}

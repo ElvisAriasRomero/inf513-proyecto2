@@ -1,0 +1,446 @@
+/* =========================================================
+   Página pública (landing) y pantallas de acceso
+   ========================================================= */
+.btn-grande { min-height: 3rem; padding: .8rem 1.4rem; font-size: .95rem; }
+
+/* ---------- Navegación ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 800;
+  color: #fff;
+  transition: background-color .3s ease, box-shadow .3s ease, color .3s ease;
+}
+.nav.solida {
+  color: var(--texto);
+  background: color-mix(in srgb, var(--superficie) 86%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--borde);
+}
+.nav-contenido {
+  display: flex; align-items: center; gap: 1.5rem;
+  margin: 0 auto;
+  padding: .75rem clamp(1rem, 4vw, 55px); /* mismo espacio arriba y abajo; a los lados hasta 55px en pantallas grandes */
+}
+.nav-logo { flex-shrink: 0; }
+.nav-enlaces { display: flex; align-items: center; gap: clamp(.9rem, 1.4vw, 1.6rem); white-space: nowrap; margin-left: auto; font-size: .92rem; font-weight: 500; }
+/* Enlaces de la barra: franja beis inferior que crece desde el centro al pasar el puntero
+   (y queda marcada en la sección que se está viendo) */
+.nav-enlace { position: relative; padding: .45rem 0; opacity: .85; transition: opacity var(--transicion), color var(--transicion); }
+.nav-enlace::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: -.1rem;
+  height: 2px;
+  background: var(--marca);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .3s var(--ease-out);
+}
+.nav-enlace:hover, .nav-enlace.activo { opacity: 1; }
+.nav-enlace:hover::after, .nav-enlace.activo::after { transform: scaleX(1); }
+.nav-enlace.activo { color: var(--marca-brillo); }
+.nav.solida .nav-enlace.activo { color: var(--marca); }
+.nav-derecha { display: flex; align-items: center; gap: .5rem; }
+.nav-menu { display: none; place-items: center; width: 2.4rem; height: 2.4rem; }
+.nav-menu svg { width: 1.4rem; height: 1.4rem; }
+
+@media (max-width: 1460px) {   /* con 8 enlaces ya no entran en una línea: menú desplegable */
+  .nav-contenido { justify-content: space-between; }
+  .nav-menu { display: grid; }
+  .nav-enlaces {
+    position: absolute; inset: 4.25rem 0 auto;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: .5rem var(--margen) 1.25rem;
+    background: var(--superficie);
+    color: var(--texto);
+    border-bottom: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+    transform: translateY(-.5rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: all .22s var(--ease-out);
+  }
+  .nav-enlaces.abierto { transform: none; opacity: 1; visibility: visible; }
+  .nav-enlaces > a:not(.btn) { padding: .85rem 0; border-bottom: 1px solid var(--borde); }
+  .nav-enlaces .btn { margin-top: 1rem; }
+}
+@media (max-width: 400px) {
+  .nav-contenido { gap: .5rem; }
+  .nav-derecha { gap: .25rem; }
+  .nav .logo img { height: 2rem; }
+
+}
+
+/* ---------- Portada ---------- */
+.sitio { --rejilla: 72px; --separacion: 12px; }   /* lado de los cuadros de la cuadrícula y espacio entre tarjetas en todo el inicio */
+.portada {
+  --x: 70%;
+  --y: 40%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 7rem var(--margen) 5rem;
+  overflow: hidden;
+  color: #fff;
+  background: #000;
+  isolation: isolate;
+}
+/* Fondo negro con una viñeta suave abajo para que la portada se funda con la siguiente sección */
+.portada::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 70%, #000 100%), radial-gradient(120% 90% at 70% 40%, transparent 40%, #000 100%);
+}
+/* Aurora naranja que fluye */
+@keyframes flotar {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(7%, -9%) scale(1.15); }
+  100% { transform: translate(-6%, 7%) scale(.92); }
+}
+/* Cuadrícula grande en beis de marca que se desvanece hacia los bordes */
+.portada-rejilla {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--marca-brillo) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--marca-brillo) 30%, transparent) 1px, transparent 1px);
+  background-size: var(--rejilla) var(--rejilla);
+  background-position: center;
+  mask-image: radial-gradient(ellipse 75% 70% at 65% 45%, #000 0%, rgba(0, 0, 0, .35) 55%, transparent 85%), linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 65% 45%, #000 0%, rgba(0, 0, 0, .35) 55%, transparent 85%), linear-gradient(to bottom, #000 65%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+/* Donde está el puntero la cuadrícula se enciende (misma rejilla, más intensa, visible solo alrededor del cursor) */
+.portada-luz {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--marca-brillo) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--marca-brillo) 55%, transparent) 1px, transparent 1px);
+  background-size: var(--rejilla) var(--rejilla);
+  background-position: center;
+  mask-image: radial-gradient(22rem circle at var(--x) var(--y), #000 0%, transparent 70%), linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(22rem circle at var(--x) var(--y), #000 0%, transparent 70%), linear-gradient(to bottom, #000 65%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+.portada-contenido { width: 100%; }
+.portada-contenido > * { max-width: 46rem; }
+.sello {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .45rem .9rem;
+  border: 1px solid color-mix(in srgb, var(--marca-brillo) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--marca-brillo) 8%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--marca);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  animation: subir .8s var(--ease-out) both;
+}
+
+/* Titular: cada línea se revela desde abajo */
+.titular { margin: 1.2rem 0 1.1rem; font-size: clamp(2.2rem, 1rem + 4vw, 4.3rem); line-height: 1.02; letter-spacing: -.01em; font-weight: 800; }
+.titular .linea { display: block; overflow: hidden; padding-bottom: .06em; }
+.titular .linea:not(.rotador) > span { display: inline-block; animation: revelar 1s var(--ease-out) both; }   /* la palabra que rota tiene su propia animación */
+.titular .linea:nth-child(1) > span { animation-delay: .1s; }
+.titular .linea:nth-child(2) > span { animation-delay: .22s; }
+@keyframes revelar { from { transform: translateY(110%); } to { transform: none; } }
+
+/* Palabra que rota con brillo que la recorre */
+.titular .rotador { min-height: 1.15em; overflow: visible; }
+.palabra { display: inline-block; animation: palabra-entra .7s var(--ease-out) both; }
+.palabra-texto {
+  display: inline-block;
+  padding-bottom: .08em;
+  background: linear-gradient(var(--marca-brillo), var(--marca-brillo));
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: brillo 3.2s linear infinite;
+}
+@keyframes palabra-entra { from { transform: translateY(25%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes brillo { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+.bajada { max-width: 44rem; font-size: clamp(1rem, .95rem + .35vw, 1.2rem); line-height: 1.65; color: rgba(255, 255, 255, .72); animation: subir .9s var(--ease-out) .4s both; }
+.portada-acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.2rem; animation: subir .9s var(--ease-out) .55s both; }
+.btn-vidrio { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .18); color: #fff; backdrop-filter: blur(8px); }
+.btn-vidrio:hover { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .35); }
+.btn-vidrio svg { width: 1.15rem; height: 1.15rem; color: #25d366; }
+.portada-datos {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem;
+  margin-top: 2.5rem; padding-top: 1.4rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  animation: subir .9s var(--ease-out) .7s both;
+}
+.portada-datos dt { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--marca); }
+.portada-datos dd { margin-top: .25rem; font-size: .9rem; color: rgba(255, 255, 255, .68); }
+@keyframes subir { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Indicador para bajar */
+.desplazar { position: absolute; left: 50%; bottom: 1.6rem; width: 1.5rem; height: 2.4rem; margin-left: -.75rem; border: 2px solid rgba(255, 255, 255, .35); border-radius: 999px; }
+.desplazar span { position: absolute; left: 50%; top: .45rem; width: 3px; height: .5rem; margin-left: -1.5px; border-radius: 2px; background: var(--marca-brillo); animation: rueda 1.8s ease-in-out infinite; }
+@keyframes rueda { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(.8rem); } }
+
+@media (max-width: 575px) {
+  .portada-acciones .btn { flex: 1 1 100%; }
+  .portada-datos { grid-template-columns: 1fr; gap: .9rem; }
+  .desplazar { display: none; }
+}
+
+/* Cada sección del inicio ocupa la pantalla completa, con el contenido centrado */
+.seccion {
+  display: flex; flex-direction: column; justify-content: center;
+  margin: 0 auto;
+  padding: clamp(.9rem, 2vw, 1.4rem) clamp(1.25rem, 6vw, 7.5rem);   /* poco espacio entre secciones */
+  scroll-margin-top: 4.25rem; /* al saltar desde la barra, el título no queda debajo de ella */
+}.seccion-encabezado { max-width: 44rem; margin: 0 auto 1.5rem; text-align: center; }
+.seccion-encabezado h2, .seccion-encabezado h1 { margin: .55rem 0 .7rem; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem); letter-spacing: -.02em; }
+.seccion-encabezado p { color: var(--texto-suave); }
+.antetitulo { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--marca); }
+
+.servicios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr)); gap: var(--separacion); }
+.servicio {
+  display: flex; flex-direction: column; gap: .6rem;
+  padding: 1.6rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: 6px 8px 16px -8px rgba(15, 23, 42, .12);   /* flotando: sombra sutil abajo y a la derecha */
+  transition: transform .25s var(--ease-out), box-shadow .25s ease, border-color .25s ease;
+}
+.servicio:hover { transform: translateY(-4px); box-shadow: 8px 12px 22px -10px rgba(15, 23, 42, .18); border-color: color-mix(in srgb, var(--marca) 40%, var(--borde)); }
+.servicio-icono { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; background: color-mix(in srgb, var(--marca) 12%, transparent); color: var(--marca); }
+.servicio-icono svg { width: 1.45rem; height: 1.45rem; }
+.servicio h3 { margin-top: .4rem; }
+.servicio > p { color: var(--texto-suave); font-size: .92rem; }
+.servicio ul { display: grid; gap: .35rem; margin-top: .25rem; padding-top: .75rem; border-top: 1px dashed var(--borde); font-size: .86rem; }
+.servicio li { display: flex; justify-content: space-between; gap: .5rem; }
+.servicio li small { display: inline-flex; align-items: center; gap: .25rem; color: var(--texto-tenue); white-space: nowrap; }
+.servicio-enlace { display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; padding-top: .6rem; color: var(--marca); font-weight: 600; font-size: .88rem; }
+.servicio-enlace:hover { gap: .55rem; }
+
+.proceso { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--separacion); counter-reset: paso; }
+.proceso li { position: relative; padding: 1.6rem; border-radius: 14px; background: var(--superficie); border: 1px solid var(--borde); }
+.proceso li > svg { width: 1.6rem; height: 1.6rem; color: var(--marca); margin-bottom: .9rem; }
+.proceso h3 { margin-bottom: .35rem; }
+.proceso p { color: var(--texto-suave); font-size: .92rem; }
+.proceso-numero { position: absolute; top: 1.1rem; right: 1.3rem; font-family: var(--fuente-titulo); font-size: 1.9rem; font-weight: 700; color: var(--borde-fuerte); }
+
+/* Mapa con más contraste; ocupa la misma altura que la columna de datos */
+.contacto-datos { display: grid; gap: var(--separacion); }
+.dato { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: 16px; transition: border-color .25s ease, transform .25s var(--ease-out); }
+
+.dato-icono { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: 10px; background: color-mix(in srgb, var(--marca) 12%, transparent); color: var(--marca); }
+.dato-icono svg { width: 1.25rem; height: 1.25rem; }
+.dato-icono.whatsapp { background: rgba(37, 211, 102, .14); color: #1fb959; }
+.dato h3 { font-size: .95rem; }
+.dato p { font-size: .92rem; }
+.dato small { color: var(--texto-tenue); font-size: .8rem; }
+
+/* ---------- Pie ---------- */
+.pie { margin-top: 0; background: #070b14; color: rgba(255, 255, 255, .7); }
+.pie-contenido { display: grid; grid-template-columns: 2fr 1fr 1.3fr; gap: 2rem; margin: 0 auto; padding: 3.5rem var(--margen) 2rem; }
+.pie-marca p { max-width: 24rem; margin-top: 1rem; font-size: .9rem; }
+.pie h4 { margin-bottom: .9rem; color: #fff; font-size: .9rem; }
+.pie ul { display: grid; gap: .55rem; font-size: .9rem; }
+.pie a { display: inline-flex; align-items: center; gap: .45rem; }
+.pie a:hover { color: #fff; }
+.pie-copia { padding: 1.25rem var(--margen); border-top: 1px solid rgba(255, 255, 255, .07); text-align: center; font-size: .8rem; color: rgba(255, 255, 255, .45); }
+@media (max-width: 767px) { .pie-contenido { grid-template-columns: 1fr; } }
+
+/* ---------- Agendar ---------- */
+.pagina-sitio { max-width: 58rem; margin: 0 auto; padding: 5.75rem var(--margen) 2rem; }
+
+.confirmacion { display: grid; justify-items: center; gap: .75rem; padding: 1.5rem .5rem; text-align: center; }
+.confirmacion > svg { width: 3.2rem; height: 3.2rem; color: var(--verde); }
+.confirmacion p { color: var(--texto-suave); max-width: 32rem; }
+
+/* ---------- Botones de acceso en la barra (junto al modo claro/oscuro) ---------- */
+.nav-acceso, .nav-registro { min-height: 2.1rem; padding: .4rem .85rem; font-size: .84rem; }
+.nav-acceso { border: 1px solid rgba(255, 255, 255, .28); color: #fff; background: rgba(255, 255, 255, .06); backdrop-filter: blur(6px); }
+.nav-acceso:hover { border-color: #fff; background: rgba(255, 255, 255, .12); }
+.nav.solida .nav-acceso { border-color: var(--borde-fuerte); color: var(--texto); background: var(--superficie); }
+.nav.solida .nav-acceso:hover { border-color: var(--marca); color: var(--marca); }
+.nav-acceso svg, .nav-registro svg { width: 1rem; height: 1rem; }
+@media (max-width: 700px) {
+  .nav-acceso span, .nav-registro span { display: none; }
+  .nav-acceso, .nav-registro { width: 2.1rem; padding: 0; }
+}
+
+/* ---------- Portada: texto más contenido y con más aire a la izquierda ---------- */
+.portada-contenido { padding-left: clamp(0rem, 6vw, 7rem); }
+.portada-contenido > * { max-width: 40rem; }
+.titular { font-size: clamp(1.9rem, .9rem + 2.9vw, 3.3rem); line-height: 1.06; margin: 1.1rem 0 1rem; }
+.bajada { max-width: 36rem; font-size: clamp(.95rem, .9rem + .2vw, 1.05rem); }
+.portada-datos { max-width: 38rem; margin-top: 2.25rem; }
+.portada-datos dd { font-size: .84rem; }
+
+/* ---------- Nosotros ---------- */
+.valores { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2.5rem; margin-top: clamp(2rem, 5vw, 3.25rem); padding-top: 1.75rem; border-top: 1px solid var(--borde); }
+.valores li { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; color: var(--texto-suave); }
+.valores svg { width: 1.15rem; height: 1.15rem; color: var(--marca); }
+
+/* ---------- Fondo con efecto en las secciones del inicio ----------
+   Trama de puntos que se desvanece hacia los bordes.
+   Cada sección los ubica en otro lugar. Va detrás del contenido (z-index negativo dentro de la sección). */
+.seccion { position: relative; isolation: isolate; overflow: hidden; }
+.seccion::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--marca-brillo) 24%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--marca-brillo) 24%, transparent) 1px, transparent 1px);
+  background-size: var(--rejilla) var(--rejilla);
+  background-position: center;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 0%, rgba(0, 0, 0, .3) 55%, transparent 85%), linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 0%, rgba(0, 0, 0, .3) 55%, transparent 85%), linear-gradient(to bottom, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+/* Igual que en la portada: la cuadrícula se enciende alrededor del puntero */
+.seccion { --x: -100rem; --y: -100rem; }
+
+.seccion { --fondo-seccion: var(--fondo); }
+:root[data-tema="oscuro"] .seccion { --fondo-seccion: #000; background: #000; }
+/* Línea de luz que cruza la sección */
+
+@keyframes barrido {
+  0%, 55% { transform: translateX(-120%); }
+  100%    { transform: translateX(320%); }
+}
+
+/* Botones de la página pública: beis de marca, color plano (Crear cuenta en amarillo). Sin sombra ni brillo. */
+.sitio .btn-principal { background: #1747c8; color: #fff; }
+
+.sitio .btn-registro { background: #d71920; color: #fff; }
+.sitio .btn-principal:hover:not(:disabled), .sitio .btn-registro:hover:not(:disabled) { filter: brightness(1.08); }
+
+/* Títulos de las secciones (todas menos la portada): solo la primera letra en mayúscula */
+.seccion h2, .seccion h3, .seccion h4 { text-transform: none; }
+
+/* Ubicación: mapa fijo y una tarjeta flotante encima con la dirección y los dos botones */
+.ubicacion { position: relative; flex: 1; min-height: 18rem; width: 100%;   /* mapa más chico, a la par de Contáctanos */ overflow: hidden; border-radius: 16px; border: 1px solid var(--borde-fuerte); box-shadow: var(--sombra); }
+.ubicacion > img, .ubicacion > a > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+:root[data-tema="oscuro"] :is(.ubicacion > img, .ubicacion > a > img) { filter: brightness(.6) saturate(.8); }   /* el mapa ilustrado es claro: se atenúa en oscuro */
+.ubicacion-tarjeta {
+  position: absolute; z-index: 1; bottom: 1rem; left: 1rem;
+  width: min(21rem, calc(100% - 2rem));
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--superficie) 94%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+}
+.ubicacion-cabeza { display: flex; gap: .75rem; align-items: flex-start; font-size: .85rem; }
+.ubicacion-cabeza .dato-icono { width: 2.25rem; height: 2.25rem; }
+.ubicacion-cabeza .dato-icono svg { width: 1.05rem; height: 1.05rem; }
+.ubicacion-cabeza h3 { font-size: 1rem; }
+.ubicacion-cabeza p { margin-top: .15rem; color: var(--texto-suave); }
+.ubicacion-cabeza small { display: block; margin-top: .35rem; font-family: ui-monospace, Consolas, monospace; font-size: .7rem; letter-spacing: .05em; color: var(--texto-tenue); }
+.ubicacion-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+.ubicacion-acciones .btn { flex: 1 1 auto; min-height: 2.2rem; padding: .45rem .9rem; font-size: .8rem; border-radius: 999px; }
+.ubicacion-acciones svg { width: .9rem; height: .9rem; }
+@media (max-width: 600px) {
+  .ubicacion { display: grid; min-height: 0; }
+  .ubicacion > img, .ubicacion > a > img { position: static; aspect-ratio: 4 / 3; }
+  .ubicacion-tarjeta { position: static; width: auto; border-radius: 0; box-shadow: none; }
+}
+
+/* Pie: cada dato con su ícono de color (sin fondo) */
+.pie-icono { display: grid; place-items: center; flex-shrink: 0; color: var(--c); }
+.pie-icono svg { width: 1.1rem; height: 1.1rem; }
+.pie-icono.whatsapp { --c: #25d366; }
+
+.pie-icono.legal { --c: #3b82f6; }
+.pie a:has(.pie-icono) { gap: .65rem; }
+
+/* ---------- Portada: foto de fondo, velo oscuro y botones translúcidos ----------
+   Va igual en tema claro y oscuro (siempre texto blanco sobre la foto). La foto hace un zoom lento y se desplaza
+   apenas con el puntero (--mx, --my). La barra superior, mientras no es sólida, también va en blanco. */
+.portada { --mx: 0; --my: 0; padding-bottom: 6.5rem; }
+.portada::before {
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 21, 48, .88) 0%, rgba(10, 21, 48, .62) 42%, rgba(10, 21, 48, .28) 100%),
+    linear-gradient(to top, rgba(10, 21, 48, .7) 0%, transparent 38%);
+}
+
+@keyframes fondo-entra { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
+
+/* Botones translúcidos: vidrio con un toque beis (Reservar) y vidrio blanco (Ver los servicios) */
+.portada .btn-principal {
+  background: color-mix(in srgb, #3b6cf0 52%, transparent); color: #fff;
+  border: 1px solid color-mix(in srgb, #8aaeff 80%, transparent); backdrop-filter: blur(10px);
+}
+.portada .btn-principal:hover:not(:disabled) { background: color-mix(in srgb, #3b6cf0 70%, transparent); border-color: #8aaeff; }
+.portada .btn-vidrio { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .3); color: #fff; backdrop-filter: blur(10px); }
+.portada .btn-vidrio:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .55); }
+.portada .sello { color: #ff5a60; border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); }
+.portada .palabra-texto { background-image: linear-gradient(#ff5a60, #ff5a60); }
+.portada .bajada { color: rgba(255, 255, 255, .78); }
+
+/* Franja inferior translúcida con los tres datos */
+.portada .portada-datos {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+  max-width: none; margin: 0; padding: .7rem var(--margen); border: 0; gap: .5rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(10, 21, 48, .45); backdrop-filter: blur(12px);
+  text-align: center;
+}
+.portada .portada-datos dt { color: #ff5a60; font-size: .68rem; }
+.portada .portada-datos dd { margin-top: .1rem; color: rgba(255, 255, 255, .7); font-size: .74rem; }
+@media (max-width: 575px) {
+  .portada { padding-bottom: 2rem; flex-wrap: wrap; }
+  .portada .portada-datos { position: relative; margin: 2rem calc(var(--margen) * -1) -2rem; width: calc(100% + var(--margen) * 2); }
+}
+
+.portada-contenido { position: relative; z-index: 1; }   /* =================== Planes: cotización =================== */
+.planes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--separacion); align-items: stretch; max-width: 92rem; margin: 0 auto; width: 100%; }
+@media (max-width: 1280px) { .planes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 56rem; } }
+@media (max-width: 680px) { .planes { grid-template-columns: 1fr; max-width: 32rem; } }
+/* Tarjeta que gira: las dos caras ocupan la misma celda, así la tarjeta mide lo que la cara más alta */
+.plan { position: relative; perspective: 1600px; cursor: pointer; transition: transform .3s var(--ease-out); }
+.plan:hover { transform: translateY(-4px); }
+
+/* Aviso para girar: al pie del frente, con el ícono que gira suave para invitar al clic */
+
+@keyframes girar-icono { 0%, 60% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+
+   /* Dominio: barra de navegador de ejemplo junto al precio (llena la tarjeta como las dos cajas del servidor) */
+
+@keyframes cursor-dominio { 50% { opacity: 0; } }
+
+   /* Páginas del sitio (Agendar, Términos): títulos como en el inicio, solo la primera letra en mayúscula y más chicos */
+.pagina-sitio h1, .pagina-sitio h2, .pagina-sitio h3, .pagina-sitio h4 { text-transform: none; }
+.pagina-sitio .seccion-encabezado h1 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); }
+.pagina-sitio .seccion-encabezado { margin-bottom: 1.5rem; }   /* encabezado más compacto sobre el formulario */
+.pagina-sitio .seccion-encabezado h1 { margin: .4rem 0 0; }
+
+/* Todas las tarjetas del inicio como las de Servicios: esquinas de 8 px y, al pasar el puntero, suben apenas
+   con una sombra nítida solo abajo y a la derecha */
+.proceso li, .dato, .ubicacion {
+  border-radius: 8px; box-shadow: none;
+  transition: transform .25s var(--ease-out), box-shadow .25s ease, border-color .25s ease;
+}
+.proceso li:hover, .dato:hover, .ubicacion:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 8px -4px rgba(15, 23, 42, .28);
+  border-color: color-mix(in srgb, var(--marca) 40%, var(--borde));
+}
+:root[data-tema="oscuro"] :is(.proceso li, .dato, .ubicacion):hover { box-shadow: 4px 5px 8px -4px rgba(0, 0, 0, .7); }
+
+/* ---------- Precio del servicio ---------- */
+.servicio-precio { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; margin-top: auto; }   /* precio y, debajo, la duración */
+.servicio-precio strong { color: var(--texto); font-size: 1.05rem; }
+.servicio-precio small { display: inline-flex; align-items: center; gap: .25rem; color: var(--texto-tenue); font-size: .78rem; }
+
+/* Nosotros + Contáctanos: la foto se alarga a todo el alto de la columna derecha */
+
+@media (max-width: 600px) { .ubicacion > a > img { display: block; width: 100%; } }
+
+/* Reservar: mismo ancho y márgenes laterales que las secciones del inicio, y encabezado compacto */
+.pagina-ancha { max-width: none; padding: 4.6rem clamp(1.25rem, 6vw, 7.5rem) 2rem; }
+.pagina-ancha .seccion-encabezado { max-width: none; margin-bottom: .9rem; }
+.pagina-ancha .seccion-encabezado h1 { margin: .2rem 0 0; font-size: clamp(1.3rem, 1rem + .9vw, 1.7rem); }
+.pagina-ancha .antetitulo { font-size: .7rem; }
