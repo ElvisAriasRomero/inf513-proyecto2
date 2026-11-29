@@ -24,9 +24,9 @@ return new class extends Migration
             $t->id();
             $t->foreignId('cuota_id')->constrained('cuotas')->cascadeOnDelete();
             $t->foreignId('usuario_id')->constrained('usuarios');
-            $t->string('metodo', 15); // qr | efectivo
+            $t->string('metodo', 15); // tarjeta | efectivo
             $t->decimal('monto', 10, 2);
-            $t->string('pedido', 60)->unique(); // número que se envía a PagoFácil
+            $t->string('pedido', 60)->unique(); // nuestro número de pedido
             $t->string('estado', 10)->default('pendiente'); // pendiente | pagado | anulado
             $t->string('nro_transaccion', 60)->nullable();
             $t->text('qr_base64')->nullable();

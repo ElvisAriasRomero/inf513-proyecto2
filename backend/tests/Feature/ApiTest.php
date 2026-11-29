@@ -58,7 +58,7 @@ class ApiTest extends TestCase
 
         $dir = $this->login('director@tvu.test');
         // Reportes: los 7 tipos responden con columnas y filas; el rango de fechas filtra
-        foreach (['cotizaciones', 'ingresos', 'por_cobrar', 'servicios', 'pautas', 'accesos', 'recursos'] as $tipo) {
+        foreach (['cotizaciones', 'ingresos', 'por_cobrar', 'servicios', 'pautas'] as $tipo) {
             $this->getJson("/api/reportes/$tipo", $dir)->assertOk()->assertJsonStructure(['titulo', 'columnas' => [['clave', 'titulo']], 'filas']);
         }
         $this->assertEquals(700, collect($this->getJson('/api/reportes/ingresos', $dir)->json('filas'))->sum('monto'));
@@ -92,13 +92,14 @@ class ApiTest extends TestCase
         $this->app['auth']->forgetGuards();   // las siguientes peticiones vuelven a ser del cliente
         $this->assertSame(['63.333', '63.333', '63.334'], array_column($cuotas, 'monto'));
 
-        // Solo QR (PagoFácil) o efectivo. Sin credenciales de PagoFácil el QR avisa y no deja pagos colgados.
-        $sinQr = 'El pago con QR no está disponible: falta configurar PagoFácil.';
-        $this->postJson("/api/cuotas/{$cuotas[0]['id']}/pagar", [], $cli)->assertStatus(422)->assertJsonPath('errors.pago.0', $sinQr);
+        // Tarjeta (Stripe) o efectivo. Sin claves de Stripe la tarjeta avisa y no deja pagos colgados.
+        config(['services.stripe.secret' => null]);
+        $sinStripe = 'El pago con tarjeta no está configurado (falta STRIPE_SECRET en el .env).';
+        $this->postJson("/api/cuotas/{$cuotas[0]['id']}/pagar", [], $cli)->assertStatus(422)->assertJsonPath('errors.pago.0', $sinStripe);
         $this->postJson("/api/cuotas/{$cuotas[0]['id']}/efectivo", [], $cli)->assertForbidden();   // el efectivo lo registra el canal
 
         $enc = $this->login('encargado@tvu.test');
-        $this->postJson("/api/cuotas/{$cuotas[0]['id']}/pagar", [], $enc)->assertStatus(422)->assertJsonPath('errors.pago.0', $sinQr);   // QR en caja
+        $this->postJson("/api/cuotas/{$cuotas[0]['id']}/pagar", [], $enc)->assertStatus(422)->assertJsonPath('errors.pago.0', $sinStripe);   // tarjeta en caja
         $this->assertDatabaseMissing('pagos', ['cuota_id' => $cuotas[0]['id']]);
         foreach ($cuotas as $c) {
             $this->postJson("/api/cuotas/{$c['id']}/efectivo", [], $enc)->assertCreated()->assertJsonPath('estado', 'pagado');
@@ -116,69 +117,48 @@ class ApiTest extends TestCase
         $this->assertCount(1, $this->getJson('/api/plan-pagos', $carla)->json('data'));
     }
 
-    public function test_pago_qr_con_pagofacil(): void
+    public function test_pago_con_tarjeta_stripe(): void
     {
-        config(['services.pagofacil.token_service' => 'srv', 'services.pagofacil.token_secret' => 'sec',
-            'services.pagofacil.metodo' => '4', 'services.pagofacil.modo_prueba' => true]);
-        $estado = 1;
+        config(['services.stripe.key' => 'pk_test_x', 'services.stripe.secret' => 'sk_test_x']);
+        $estado = 'requires_payment_method';
         $enviado = null;
         Http::fake(function ($req) use (&$estado, &$enviado) {
-            $ruta = parse_url($req->url(), PHP_URL_PATH);
-            if (str_ends_with($ruta, '/login')) {
-                return Http::response(['error' => 0, 'values' => ['accessToken' => 'tok']]);
-            }
-            if (str_ends_with($ruta, '/generate-qr')) {
+            if ($req->method() === 'POST') {
                 $enviado = $req->data();
 
-                return Http::response(['error' => 0, 'values' => ['qrBase64' => 'QUJD', 'transactionId' => 777]]);
+                return Http::response(['id' => 'pi_123', 'client_secret' => 'pi_123_secret_abc', 'status' => 'requires_payment_method']);
             }
 
-            return Http::response(['error' => 0, 'values' => ['paymentStatus' => $estado, 'pagofacilTransactionId' => 13253740,
-                'paymentDate' => '2026-11-11', 'paymentTime' => '21:47:36',
-                'paymentStatusDescription' => [1 => 'En Proceso', 2 => 'Pagado', 5 => 'Revisión'][$estado]]]);
+            return Http::response(['id' => 'pi_123', 'status' => $estado]);
         });
 
-        // Carla paga su cuota 1 (cotización 2 del DemoSeeder). Modo prueba: al banco se le cobran 0.01 Bs.
+        // Carla paga su cuota 1 (cotización 2 del DemoSeeder): el cobro se crea en Stripe por el monto en centavos de Bs
         $carla = $this->login('carla@tvu.test');
         $cuota = \App\Models\Cuota::where('cotizacion_id', 2)->where('nro', 1)->first();
         $pago = $this->postJson("/api/cuotas/{$cuota->id}/pagar", [], $carla)->assertCreated()
-            ->assertJsonPath('qr_base64', 'QUJD')->assertJsonPath('monto_cobrado', 0.01)->json();
-        $this->assertSame([0.01, 4], [$enviado['amount'], $enviado['paymentMethod']]);
+            ->assertJsonPath('client_secret', 'pi_123_secret_abc')->assertJsonPath('clave_publica', 'pk_test_x')->json();
+        $this->assertSame([(int) round($cuota->monto * 100), 'bob'], [$enviado['amount'], $enviado['currency']]);
 
+        // El navegador dice que pagó, pero se confirma preguntando a Stripe
         $this->postJson("/api/pagos/{$pago['id']}/verificar", [], $carla)->assertOk()
-            ->assertJsonPath('estado', 'pendiente')->assertJsonPath('aviso', 'PagoFácil todavía no registra el pago (estado: En Proceso).');
-        $estado = 5;
-        $this->postJson("/api/pagos/{$pago['id']}/verificar", [], $carla)->assertJsonPath('estado', 'pendiente')
-            ->assertJsonPath('aviso', 'El banco ya cobró y PagoFácil lo tiene en revisión. Se confirmará solo cuando lo apruebe.');
-
-        // Un aviso falso al callback no confirma nada: se consulta a PagoFácil, que sigue en revisión
-        $ok = ['error' => 0, 'status' => 1, 'message' => 'Notificacion recibida correctamente', 'values' => true];
-        $this->postJson('/api/pagofacil/callback', ['companyTransactionId' => $pago['pedido'], 'paymentStatus' => 2])->assertOk()->assertExactJson($ok);
-        $this->assertDatabaseHas('pagos', ['id' => $pago['id'], 'estado' => 'pendiente']);
-
-        // Pagado: lo confirma el aviso de PagoFácil (callback), con su n° de transacción y el monto real de la cuota
-        $estado = 2;
-        $this->postJson('/api/pagofacil/callback', ['companyTransactionId' => $pago['pedido']])->assertOk()->assertExactJson($ok);
-        $this->assertDatabaseHas('pagos', ['id' => $pago['id'], 'estado' => 'pagado', 'nro_transaccion' => '13253740', 'monto' => $cuota->monto]);
+            ->assertJsonPath('estado', 'pendiente')->assertJsonPath('aviso', 'Stripe todavía no registra el pago.');
+        $estado = 'succeeded';
+        $this->postJson("/api/pagos/{$pago['id']}/verificar", [], $carla)->assertJsonPath('estado', 'pagado');
+        $this->assertDatabaseHas('pagos', ['id' => $pago['id'], 'metodo' => 'tarjeta', 'nro_transaccion' => 'pi_123', 'monto' => $cuota->monto]);
         $this->assertSame('pagada', $cuota->fresh()->estado);
-        $this->assertSame('2026-11-11 21:47:36', \App\Models\Pago::find($pago['id'])->pagado_en->format('Y-m-d H:i:s'));   // hora real del pago
+        // Ya pagada: no se puede volver a cobrar
+        $this->postJson("/api/cuotas/{$cuota->id}/pagar", [], $carla)->assertStatus(422);
     }
 
-    public function test_pagofacil_sin_respuesta_no_traba_el_sistema(): void
+    public function test_stripe_rechaza_el_cobro(): void
     {
-        config(['services.pagofacil.token_service' => 'srv', 'services.pagofacil.token_secret' => 'sec', 'services.pagofacil.metodo' => '4']);
-        $llamadas = 0;
-        Http::fake(function () use (&$llamadas) {
-            $llamadas++;
-            throw new \Illuminate\Http\Client\ConnectionException('cURL error 28: Operation timed out');
-        });
+        config(['services.stripe.secret' => 'sk_test_x']);
+        Http::fake(['*' => Http::response(['error' => ['message' => 'Amount must convert to at least 50 cents.']], 400)]);
         $carla = $this->login('carla@tvu.test');
         $cuota = \App\Models\Cuota::where('cotizacion_id', 2)->where('nro', 1)->first();
-        $aviso = 'PagoFácil no responde en este momento. Intente de nuevo en unos segundos.';
-        $this->postJson("/api/cuotas/{$cuota->id}/pagar", [], $carla)->assertStatus(422)->assertJsonPath('errors.pago.0', $aviso);
-        // Durante el minuto siguiente ni siquiera se intenta: falla al instante
-        $this->postJson("/api/cuotas/{$cuota->id}/pagar", [], $carla)->assertStatus(422)->assertJsonPath('errors.pago.0', $aviso);
-        $this->assertSame(1, $llamadas);
+        $this->postJson("/api/cuotas/{$cuota->id}/pagar", [], $carla)->assertStatus(422)
+            ->assertJsonPath('errors.pago.0', 'Stripe: Amount must convert to at least 50 cents.');
+        $this->assertDatabaseMissing('pagos', ['cuota_id' => $cuota->id]);   // no queda un pago colgado
     }
 
     public function test_notificaciones_segun_el_rol(): void

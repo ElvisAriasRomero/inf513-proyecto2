@@ -8,7 +8,7 @@ use App\Services\Cobros;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-/** Plan de cuotas, pagos (QR de PagoFácil o efectivo en caja) y callback de PagoFácil. */
+/** Plan de cuotas y pagos (tarjeta con Stripe o efectivo en caja). */
 class PagoController extends Controller
 {
     public function __construct(private Cobros $cobros) {}
@@ -54,38 +54,27 @@ class PagoController extends Controller
             ->latest('id')->paginate(15);
     }
 
-    /** QR de la cuota: el cliente paga lo suyo; el Encargado puede generarlo en caja para cualquier cliente. */
+    /** Cobro con tarjeta de la cuota: el cliente paga lo suyo; el Encargado puede cobrarlo en caja a cualquier cliente. */
     public function pagar(Cuota $cuota)
     {
         $this->exigirPropia($cuota->cotizacion);
 
-        return response()->json($this->cobros->pagarConQr($cuota)->makeVisible('qr_base64'), 201);
+        return response()->json($this->cobros->pagarConTarjeta($cuota), 201);
     }
 
     public function ver(Request $request, Pago $pago)
     {
         $this->exigirPago($request, $pago);
 
-        return $pago->makeVisible('qr_base64')->load('cuota.cotizacion:id,nro_cuotas')
-            ->setAttribute('monto_cobrado', $pago->metodo === 'qr' ? app(\App\Services\PagoFacil::class)->montoCobrado($pago) : null);
+        return $pago->load('cuota.cotizacion:id,nro_cuotas');
     }
 
-    /** Botón "Ya pagué": consulta a PagoFácil por si el callback no llegó. */
+    /** Después de pagar en el navegador: se confirma consultando a Stripe (no se le cree al navegador). */
     public function verificar(Request $request, Pago $pago)
     {
         $this->exigirPago($request, $pago);
-        try {
-            return $this->cobros->verificarQr($pago);
-        } catch (\RuntimeException|\Illuminate\Http\Client\ConnectionException $e) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['pago' => 'No se pudo consultar a PagoFácil: '.$e->getMessage()]);
-        }
-    }
 
-    public function confirmar(Request $request, Pago $pago)
-    {
-        $datos = $request->validate(['nro_transaccion' => ['required', 'string', 'max:60']]);
-
-        return $this->cobros->confirmar($pago, $request->user(), $datos['nro_transaccion']);
+        return $this->cobros->verificarTarjeta($pago);
     }
 
     public function anular(Request $request, Pago $pago)
@@ -98,23 +87,6 @@ class PagoController extends Controller
     public function efectivo(Request $request, Cuota $cuota)
     {
         return response()->json($this->cobros->registrarEfectivo($cuota, $request->user()), 201);
-    }
-
-    /** Aviso de PagoFácil. No viene firmado: se confirma consultando /query-transaction. */
-    public function callback(Request $request)
-    {
-        // Nuestro n° de pedido, con el nombre de la API v2 (companyTransactionId) o los de versiones anteriores
-        $pedido = $request->input('companyTransactionId') ?? $request->input('PedidoID')
-            ?? $request->input('PaymentNumber') ?? $request->input('paymentNumber');
-        if ($pedido && $pago = Pago::where('pedido', $pedido)->first()) {
-            try {
-                $this->cobros->verificarQr($pago);   // no se cree el aviso: se confirma consultando a PagoFácil
-            } catch (\Throwable $e) {
-                report($e);   // PagoFácil lento: igual se responde OK; la consulta de cada minuto lo confirmará
-            }
-        }
-
-        return ['error' => 0, 'status' => 1, 'message' => 'Notificacion recibida correctamente', 'values' => true];
     }
 
     private function exigirPago(Request $request, Pago $pago): void

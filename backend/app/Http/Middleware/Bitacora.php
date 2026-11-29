@@ -14,7 +14,7 @@ class Bitacora
         $respuesta = $next($request);
 
         $uri = $request->route()?->uri();
-        if ($uri && $request->method() !== 'OPTIONS' && ! in_array($uri, ['api/login', 'api/logout', 'api/pagofacil/callback', 'api/notificaciones'], true)) {
+        if ($uri && $request->method() !== 'OPTIONS' && ! in_array($uri, ['api/login', 'api/logout', 'api/notificaciones'], true)) {
             self::registrar($request, 'acceso', auth('sanctum')->user(), $uri);
         }
 
@@ -41,9 +41,9 @@ class Bitacora
         'POST pautas/{pauta}/metricas' => 'Registró métricas', 'POST pautas/{pauta}/capturar' => 'Capturó métricas (scraping)',
         'GET paginas' => 'Vio las páginas sospechosas', 'POST paginas' => 'Registró una página sospechosa',
         'POST paginas/buscar' => 'Buscó páginas sospechosas', 'POST paginas/{pagina}/{estado}' => 'Revisó una página sospechosa',
-        'GET plan-pagos' => 'Vio el plan de pagos', 'GET pagos' => 'Vio el historial de pagos', 'GET pagos/{pago}' => 'Abrió el QR de un pago',
-        'POST cuotas/{cuota}/pagar' => 'Generó un QR de pago', 'POST cuotas/{cuota}/efectivo' => 'Registró un pago en efectivo',
-        'POST pagos/{pago}/verificar' => 'Verificó un pago QR', 'POST pagos/{pago}/confirmar' => 'Confirmó un pago',
+        'GET plan-pagos' => 'Vio el plan de pagos', 'GET pagos' => 'Vio el historial de pagos', 'GET pagos/{pago}' => 'Vio un pago',
+        'POST cuotas/{cuota}/pagar' => 'Inició un pago con tarjeta', 'POST cuotas/{cuota}/efectivo' => 'Registró un pago en efectivo',
+        'POST pagos/{pago}/verificar' => 'Verificó un pago con tarjeta',
         'POST pagos/{pago}/anular' => 'Anuló un pago',
         'GET estadisticas/negocio' => 'Vio el dashboard', 'GET reportes/{tipo}' => 'Generó un reporte', 'GET bitacora' => 'Vio la bitácora',
         'GET usuarios' => 'Vio los usuarios', 'POST usuarios' => 'Registró un usuario', 'PUT usuarios/{usuario}' => 'Editó un usuario',

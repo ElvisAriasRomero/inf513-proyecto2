@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, ClipboardCheck, CreditCard, MapPin, Megaphone, Navigation, Phone, Radio, Tv, Wallet } from 'lucide-react';
+import { ArrowRight, BarChart3, ClipboardCheck, CreditCard, MapPin, Megaphone, Navigation, Phone, Radio, Tv } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listarTodo } from '../../api/cliente';
@@ -70,7 +70,7 @@ function Portada() {
       <dl className="portada-datos">
         <div><dt>27 mil seguidores</dt><dd>En la página de Facebook del canal</dd></div>
         <div><dt>TV + 4 redes</dt><dd>Señal abierta, Facebook, Instagram, TikTok y YouTube</dd></div>
-        <div><dt>Pago en línea</dt><dd>QR o efectivo, en un pago o en cuotas</dd></div>
+        <div><dt>Pago en línea</dt><dd>Tarjeta o efectivo, en un pago o en cuotas</dd></div>
       </dl>
     </section>
   );
@@ -79,7 +79,7 @@ function Portada() {
 const PASOS = [
   { icono: Megaphone, titulo: 'Elige los espacios', texto: 'Spots de TV, menciones en vivo, reels, historias o un paquete.' },
   { icono: ClipboardCheck, titulo: 'Cotiza y aprueba', texto: 'Armas la cotización en línea; al aprobarla se genera tu plan de pagos.' },
-  { icono: Wallet, titulo: 'Paga como prefieras', texto: 'Pago único o en cuotas mensuales, con QR o en efectivo.' },
+  { icono: CreditCard, titulo: 'Paga como prefieras', texto: 'Pago único o en cuotas mensuales, con tarjeta o en efectivo.' },
   { icono: BarChart3, titulo: 'Al aire y métricas', texto: 'Subes tu material, lo programamos y ves las vistas de cada publicación.' },
 ];
 
@@ -195,7 +195,7 @@ export function Home() {
             </a>
             <div className="dato">
               <span className="dato-icono"><CreditCard /></span>
-              <div><h3>Pagos en línea</h3><p>QR o efectivo, en un pago o en cuotas</p><small>Desde tu panel de anunciante</small></div>
+              <div><h3>Pagos en línea</h3><p>Tarjeta o efectivo, en un pago o en cuotas</p><small>Desde tu panel de anunciante</small></div>
             </div>
           </div>
         </div>

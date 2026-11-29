@@ -104,12 +104,11 @@ CREATE TABLE pagos (
     id               BIGSERIAL PRIMARY KEY,
     cuota_id         BIGINT         NOT NULL REFERENCES cuotas(id) ON DELETE CASCADE,
     usuario_id       BIGINT         NOT NULL REFERENCES usuarios(id),
-    metodo           VARCHAR(15)    NOT NULL,                                -- qr (PagoFácil) o efectivo
+    metodo           VARCHAR(15)    NOT NULL,                                -- tarjeta (Stripe) o efectivo
     monto            NUMERIC(10,3)  NOT NULL,
-    pedido           VARCHAR(60)    NOT NULL UNIQUE,                         -- n° de pedido enviado a PagoFácil
+    pedido           VARCHAR(60)    NOT NULL UNIQUE,                         -- nuestro n° de pedido
     estado           VARCHAR(10)    NOT NULL DEFAULT 'pendiente',            -- pendiente, pagado, anulado
-    nro_transaccion  VARCHAR(60),
-    qr_base64        TEXT,
+    nro_transaccion  VARCHAR(60),                                            -- id del cobro en Stripe (pi_...) o n° de comprobante
     verificado_por   BIGINT         REFERENCES usuarios(id) ON DELETE SET NULL,
     pagado_en        TIMESTAMP(0),
     created_at       TIMESTAMP(0),

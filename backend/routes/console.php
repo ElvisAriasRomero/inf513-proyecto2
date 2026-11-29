@@ -64,11 +64,3 @@ Artisan::command('scraping:metricas', function (Scraper $scraper) {
 
 // Cada hora (requiere "php artisan schedule:work" corriendo, o el cron del servidor con "schedule:run")
 Schedule::command('scraping:metricas')->hourly();
-
-/** Consulta a PagoFácil los QR pendientes (últimos 7 días): confirma los pagados aunque el callback no llegue. */
-Artisan::command('pagos:verificar', function (\App\Services\Cobros $cobros) {
-    $this->info('Pagos QR confirmados: '.$cobros->verificarPendientes().'.');
-})->purpose('Confirmar los pagos QR que PagoFácil ya registra como pagados');
-
-// PagoFácil pide consultar cada 10 s (requiere "php artisan schedule:work" corriendo)
-Schedule::command('pagos:verificar')->everyTenSeconds()->withoutOverlapping();

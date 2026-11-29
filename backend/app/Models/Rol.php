@@ -23,7 +23,7 @@ class Rol extends Model
         'materiales' => ['ver' => 'Ver material publicitario', 'crear' => 'Subir material', 'validar' => 'Aprobar o rechazar material'],
         'pautas' => ['ver' => 'Ver pautas', 'crear' => 'Programar pautas', 'editar' => 'Publicar o cancelar pautas'],
         'metricas' => ['ver' => 'Ver métricas', 'crear' => 'Registrar métricas'],
-        'pagos' => ['ver' => 'Ver pagos y plan de cuotas', 'pagar' => 'Pagar sus cuotas con QR', 'confirmar' => 'Cobrar en caja (QR o efectivo) y confirmar pagos'],
+        'pagos' => ['ver' => 'Ver pagos y plan de cuotas', 'pagar' => 'Pagar sus cuotas con tarjeta', 'confirmar' => 'Cobrar en caja (tarjeta o efectivo)'],
         'estadisticas' => ['negocio' => 'Ver las estadísticas del negocio en el Dashboard'],
         'reportes' => ['ver' => 'Ver, imprimir y exportar reportes'],
         'paginas' => ['ver' => 'Ver páginas sospechosas', 'buscar' => 'Buscar páginas sospechosas en las redes', 'revisar' => 'Denunciar o descartar páginas'],

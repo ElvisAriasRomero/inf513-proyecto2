@@ -72,9 +72,18 @@ foreach (['pdo_pgsql', 'zip', 'mbstring', 'openssl', 'curl', 'fileinfo'] as $e) 
 if (! is_writable(__DIR__)) exit("\nNO SE PUEDE ESCRIBIR en esta carpeta. En FileZilla: clic derecho en proyecto2 > Permisos de archivo > 777 y vuelva a abrir esta página.\n");
 $zip = new ZipArchive();
 if ($zip->open(__DIR__.'/proyecto2.zip') !== true) exit("\nNo se encontró proyecto2.zip junto a este archivo.\n");
-$zip->extractTo(__DIR__);
-$n = $zip->numFiles;
+// Archivo por archivo: así también reemplaza los que ya estaban (aunque se hayan subido por FTP) y avisa si alguno falla
+$n = 0; $fallas = [];
+for ($i = 0; $i < $zip->numFiles; $i++) {
+    $nombre = $zip->getNameIndex($i);
+    $destino = __DIR__.'/'.$nombre;
+    if (str_ends_with($nombre, '/')) { @mkdir($destino, 0777, true); continue; }
+    @mkdir(dirname($destino), 0777, true);
+    @unlink($destino);
+    if (file_put_contents($destino, $zip->getFromIndex($i)) === false) $fallas[] = $nombre; else $n++;
+}
 $zip->close();
+if ($fallas) echo "\nNO se pudieron escribir ".count($fallas)." archivos:\n  ".implode("\n  ", array_slice($fallas, 0, 20))."\n";
 // Permisos amplios para poder reemplazar o borrar luego por FTP (los archivos quedan a nombre del servidor web)
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
 foreach ($it as $f) @chmod($f->getPathname(), $f->isDir() ? 0777 : 0666);
@@ -142,20 +151,16 @@ FILESYSTEM_DISK=local
 STORAGE_EN_PUBLIC=true
 MAIL_MAILER=log
 
-PAGOFACIL_BASE_URL={env_local('PAGOFACIL_BASE_URL')}
-PAGOFACIL_TOKEN_SERVICE={env_local('PAGOFACIL_TOKEN_SERVICE')}
-PAGOFACIL_TOKEN_SECRET={env_local('PAGOFACIL_TOKEN_SECRET')}
-PAGOFACIL_METODO={env_local('PAGOFACIL_METODO')}
-PAGOFACIL_CALLBACK_URL={URL}/api/pagofacil/callback
-PAGOFACIL_MODO_PRUEBA=false
+STRIPE_KEY={env_local('STRIPE_KEY')}
+STRIPE_SECRET={env_local('STRIPE_SECRET')}
 BRAVE_SEARCH_KEY={env_local('BRAVE_SEARCH_KEY')}
 """)
     open(os.path.join(LARAVEL, '.htaccess'), 'w').write('Require all denied\n')
     open(os.path.join(APP, '.htaccess'), 'w', encoding='utf-8').write(HTACCESS)
     open(os.path.join(APP, 'index.php'), 'w', encoding='utf-8').write(INDEX_PHP)
 
-    correr(['composer', 'install', '--no-dev', '--optimize-autoloader', '--no-interaction', '--no-scripts'], LARAVEL)
-    correr(['php', 'artisan', 'package:discover'], LARAVEL)
+    correr(['composer', 'install', '--no-dev', '--optimize-autoloader', '--no-interaction', '--no-scripts', '--quiet'], LARAVEL)
+    correr(['php', 'artisan', 'package:discover', '--quiet'], LARAVEL)
 
     zip_ruta = os.path.join(SALIDA, 'proyecto2.zip')
     with zipfile.ZipFile(zip_ruta, 'w', zipfile.ZIP_DEFLATED) as z:

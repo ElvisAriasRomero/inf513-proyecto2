@@ -261,7 +261,7 @@
 
 .campana { position: relative; }
 
-/* ---------- Dashboard (modelo de MiniMark): ingresos por período y torta de efectivo/QR, sin librerías ---------- */
+/* ---------- Dashboard (modelo de MiniMark): ingresos por período y torta de efectivo/tarjeta, sin librerías ---------- */
 
 .grafico-cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .grafico-cabecera h2 { margin-bottom: .1rem; }

@@ -47,9 +47,10 @@ export interface Cuota {
 
 export interface Pago {
   id: number; cuota_id: number; metodo: string; monto: string; pedido: string; estado: 'pendiente' | 'pagado' | 'anulado';
-  nro_transaccion: string | null; qr_base64?: string | null; pagado_en: string | null; created_at: string;
-  monto_cobrado?: number | null;   // lo que cobra el banco (0.01 en modo prueba)
-  aviso?: string;                  // respuesta de PagoFácil al verificar
+  nro_transaccion: string | null; pagado_en: string | null; created_at: string;
+  client_secret?: string;   // solo al iniciar el pago con tarjeta: con esto el navegador le paga a Stripe
+  clave_publica?: string;   // clave pública de Stripe (pk_...)
+  aviso?: string;           // lo que respondió Stripe al verificar
   cuota?: { nro: number; cotizacion?: { nro_cuotas: number } };
 }
 

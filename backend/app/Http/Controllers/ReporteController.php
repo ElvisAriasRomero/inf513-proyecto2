@@ -110,8 +110,6 @@ class ReporteController extends Controller
         'por_cobrar' => 'Cuotas por cobrar',
         'servicios' => 'Servicios vendidos',
         'pautas' => 'Pautas y alcance',
-        'accesos' => 'Inicios de sesión por usuario',
-        'recursos' => 'Acciones más realizadas',
     ];
 
     public function reporte(Request $request, string $tipo)
@@ -137,7 +135,7 @@ class ReporteController extends Controller
                 ['fecha' => 'Fecha de pago', 'pedido' => 'Pedido', 'cliente' => 'Cliente', 'cuota' => 'Cuota', 'metodo' => 'Método', 'monto' => 'Monto (Bs)'],
                 $rango(DB::table('pagos as p')->join('usuarios as u', 'u.id', '=', 'p.usuario_id')->join('cuotas as q', 'q.id', '=', 'p.cuota_id')->where('p.estado', 'pagado'), 'p.pagado_en')
                     ->select(DB::raw("to_char(p.pagado_en, 'YYYY-MM-DD HH24:MI') as fecha"), 'p.pedido', $cliente,
-                        DB::raw("'#' || q.cotizacion_id || ' · ' || q.nro as cuota"), DB::raw("CASE WHEN p.metodo = 'qr' THEN 'QR' ELSE 'Efectivo' END as metodo"), DB::raw('p.monto::float as monto'))
+                        DB::raw("'#' || q.cotizacion_id || ' · ' || q.nro as cuota"), DB::raw("CASE WHEN p.metodo = 'tarjeta' THEN 'Tarjeta' ELSE 'Efectivo' END as metodo"), DB::raw('p.monto::float as monto'))
                     ->orderBy('p.pagado_en')->get(),
             ],
             'por_cobrar' => [
@@ -161,21 +159,6 @@ class ReporteController extends Controller
                     ->select(DB::raw("to_char(p.inicio, 'YYYY-MM-DD HH24:MI') as inicio"), 'm.titulo as material', DB::raw("r.red_social || ' · ' || r.nombre_cuenta as red"), 'p.tipo', 'p.estado',
                         DB::raw('coalesce(x.vistas, 0) as vistas'), DB::raw('coalesce(x.reacciones + x.comentarios + x.compartidos, 0) as interacciones'))
                     ->orderBy('p.inicio')->get(),
-            ],
-            'accesos' => [
-                ['usuario' => 'Usuario', 'email' => 'Correo', 'aceptados' => 'Logins aceptados', 'fallidos' => 'Logins fallidos', 'ultimo' => 'Último ingreso'],
-                $rango(DB::table('bitacora as b')->leftJoin('usuarios as u', 'u.id', '=', 'b.usuario_id')->whereIn('b.evento', ['login_ok', 'login_fallido']), 'b.fecha')
-                    ->select(DB::raw("coalesce(u.nombres || ' ' || u.apellidos, '(no registrado)') as usuario"), 'b.email',
-                        DB::raw("count(*) filter (where b.evento = 'login_ok') as aceptados"), DB::raw("count(*) filter (where b.evento = 'login_fallido') as fallidos"),
-                        DB::raw("to_char(max(b.fecha) filter (where b.evento = 'login_ok'), 'YYYY-MM-DD HH24:MI') as ultimo"))
-                    ->groupBy('usuario', 'b.email')->orderByDesc('fallidos')->orderByDesc('aceptados')->get(),
-            ],
-            'recursos' => [
-                ['accion' => 'Acción', 'accesos' => 'Accesos', 'usuarios' => 'Usuarios distintos'],
-                $rango(DB::table('bitacora')->where('evento', 'acceso'), 'fecha')
-                    ->select('metodo', 'recurso', DB::raw('count(*) as accesos'), DB::raw('count(distinct usuario_id) as usuarios'))
-                    ->groupBy('metodo', 'recurso')->orderByDesc('accesos')->limit(50)->get()
-                    ->map(fn ($r) => ['accion' => Bitacora::accion($r->metodo, $r->recurso), 'accesos' => $r->accesos, 'usuarios' => $r->usuarios]),
             ],
         };
 

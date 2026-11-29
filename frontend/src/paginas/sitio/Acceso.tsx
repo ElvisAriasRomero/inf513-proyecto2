@@ -14,7 +14,7 @@ import { TextoTerminos } from './Terminos';
 
 const VENTAJAS = [
   { icono: ClipboardList, titulo: 'Cotizaciones', texto: 'Arma y aprueba tu campaña en TV y redes.' },
-  { icono: CreditCard, titulo: 'Pagos', texto: 'Pago único o en cuotas, con QR o en efectivo.' },
+  { icono: CreditCard, titulo: 'Pagos', texto: 'Pago único o en cuotas, con tarjeta o en efectivo.' },
   { icono: BarChart3, titulo: 'Métricas', texto: 'Vistas y reacciones de cada publicación.' },
 ];
 

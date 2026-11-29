@@ -148,7 +148,7 @@ return [
     // Valores que aparecen en :value / :values.
     'values' => [
         'tipo_pago' => ['cuotas' => 'en cuotas'],
-        'tipo' => ['en_vivo' => 'en vivo', 'qr' => 'QR', 'rechazado' => 'rechazado'],
+        'tipo' => ['en_vivo' => 'en vivo', 'rechazado' => 'rechazado'],
         'estado' => ['rechazado' => 'rechazado'],
     ],
 ];

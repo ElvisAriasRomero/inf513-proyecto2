@@ -17,7 +17,6 @@ Route::get('menu', [Seg::class, 'menu']);
 Route::get('buscar', [Rep::class, 'buscar']);
 Route::get('servicios', [Cat::class, 'servicios']);
 Route::get('servicios/{servicio}', [Cat::class, 'servicio']);
-Route::post('pagofacil/callback', [Pag::class, 'callback']);
 
 // ---------- Con sesión (los permisos salen de la matriz rol_permiso) ----------
 Route::middleware('auth:sanctum')->group(function () {
@@ -83,10 +82,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('plan-pagos', [Pag::class, 'plan'])->middleware('permiso:pagos.ver');
     Route::get('pagos', [Pag::class, 'index'])->middleware('permiso:pagos.ver');
     Route::get('pagos/{pago}', [Pag::class, 'ver'])->middleware('permiso:pagos.ver');
-    Route::post('cuotas/{cuota}/pagar', [Pag::class, 'pagar'])->middleware('permiso:pagos.pagar,pagos.confirmar');   // QR
+    Route::post('cuotas/{cuota}/pagar', [Pag::class, 'pagar'])->middleware('permiso:pagos.pagar,pagos.confirmar');   // tarjeta (Stripe)
     Route::post('pagos/{pago}/verificar', [Pag::class, 'verificar'])->middleware('permiso:pagos.ver');
     Route::post('pagos/{pago}/anular', [Pag::class, 'anular'])->middleware('permiso:pagos.pagar,pagos.confirmar');
-    Route::post('pagos/{pago}/confirmar', [Pag::class, 'confirmar'])->middleware('permiso:pagos.confirmar');
     Route::post('cuotas/{cuota}/efectivo', [Pag::class, 'efectivo'])->middleware('permiso:pagos.confirmar');
 
     // Bitácora y estadísticas

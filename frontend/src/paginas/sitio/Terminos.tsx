@@ -10,7 +10,7 @@ export function TextoTerminos() {
       <h3>2. Cotizaciones y pagos</h3>
       <ul>
         <li>El precio de cada servicio queda fijo en la cotización. Al aprobarla se genera un pago único o un plan de cuotas mensuales.</li>
-        <li>Los pagos con QR se confirman automáticamente con PagoFácil; los pagos en efectivo los registra el canal en caja.</li>
+        <li>Los pagos con tarjeta se procesan con Stripe: los datos de la tarjeta van directo a Stripe y no se guardan en el sistema. Los pagos en efectivo los registra el canal en caja.</li>
         <li>De sus tarjetas y cuentas solo guardamos los últimos 4 dígitos; nunca el número completo.</li>
         <li>Una cuota sin pagar después de su fecha de vencimiento queda como vencida.</li>
       </ul>

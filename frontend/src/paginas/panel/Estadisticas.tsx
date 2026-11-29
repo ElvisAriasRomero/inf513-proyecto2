@@ -175,7 +175,7 @@ export function PanelNegocio({ d }: { d: Record<string, unknown> }) {
         </div>
         <Barras titulo="Servicios más vendidos" filas={f('servicios_mas_vendidos')} etiqueta="nombre" valor="cantidad" />
         <Dona titulo="Método de cobro" filas={f('ingresos_por_metodo')} etiqueta="metodo" valor="total" llena
-              nombres={{ qr: 'QR (PagoFácil)', efectivo: 'Efectivo' }} formato={(n) => `${bs(n)} Bs`} />
+              nombres={{ tarjeta: 'Tarjeta', efectivo: 'Efectivo' }} formato={(n) => `${bs(n)} Bs`} />
         <Dona titulo="Pautas por canal" filas={f('pautas_por_red')} etiqueta="red_social" valor="cantidad" />
       </div>
     </>

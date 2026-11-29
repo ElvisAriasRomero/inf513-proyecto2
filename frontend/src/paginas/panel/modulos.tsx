@@ -1,9 +1,9 @@
 /** Configuración de cada módulo del panel: columnas de la tabla, campos del formulario y permisos de la matriz. */
-import { BarChart3, Check, CheckCheck, Flag, ImageIcon, QrCode, Radar, RefreshCw, Search, Send, Ban, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { BarChart3, CheckCheck, Flag, ImageIcon, Radar, Search, Send, Ban, X } from 'lucide-react';
+import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, ErrorApi, listarTodo, recurso } from '../../api/cliente';
-import type { Pago, Registro } from '../../api/tipos';
+import type { Registro } from '../../api/tipos';
 import { bs, esContrato, Estado, fecha, fechaHora, hora, Modal, rutaCotizacion } from '../../componentes/comunes';
 import { CamposFormulario, cuerpoCompleto, type DefCampo, type Opcion, type Valores } from '../../componentes/Formulario';
 import type { Modulo } from '../../componentes/PaginaCrud';
@@ -41,7 +41,7 @@ export const TIPOS_PAUTA: Opcion[] = [
   { valor: 'spot', texto: 'Spot de TV' }, { valor: 'mencion', texto: 'Mención en vivo' }, { valor: 'post', texto: 'Post' },
   { valor: 'historia', texto: 'Historia' }, { valor: 'reel', texto: 'Reel / video corto' }, { valor: 'en_vivo', texto: 'Transmisión en vivo' },
 ];
-const METODOS_PAGO: Opcion[] = [{ valor: 'qr', texto: 'QR (PagoFácil)' }, { valor: 'efectivo', texto: 'Efectivo' }];
+const METODOS_PAGO: Opcion[] = [{ valor: 'tarjeta', texto: 'Tarjeta' }, { valor: 'efectivo', texto: 'Efectivo' }];
 
 /** Botón de acción con ícono, del mismo estilo que Ver / Editar / Eliminar. */
 export function BotonAccion({ titulo, icono: Icono, onClick, clase = 'btn-ver' }: { titulo: string; icono: ComponentType; onClick: () => void; clase?: string }) {
@@ -96,7 +96,7 @@ function AccionConFormulario({ titulo, icono: Icono, clase, campos, ruta, exito,
   );
 }
 
-/** Acción de un clic con confirmación implícita (cancelar pauta, anular pago, verificar QR). */
+/** Acción de un clic con confirmación implícita (cancelar pauta, anular pago). */
 function AccionDirecta({ titulo, icono, clase, ruta, exito, recargar }: {
   titulo: string; icono: ComponentType; clase?: string; ruta: string; exito: string; recargar: () => void;
 }) {
@@ -339,100 +339,16 @@ export function AccionesPauta({ r, recargar }: { r: Registro; recargar: () => vo
 }
 
 // --------------------------------------------------------------------------- pagos
-/** Ver el QR de un pago pendiente y consultar a PagoFácil si ya se pagó. */
-/** QR de PagoFácil abierto: consulta cada 10 s y se cierra solo cuando el pago queda confirmado. */
-export function ModalQr({ pago, onCerrar }: { pago: Pago; onCerrar: () => void }) {
-  const avisar = useAvisar();
-  // Al confirmarse: el QR se va ('saliendo'), aparece el check verde ('listo') y el modal se cierra solo
-  const [fase, setFase] = useState<'esperando' | 'saliendo' | 'listo'>('esperando');
-  // En refs: si el padre se vuelve a dibujar, la consulta de cada 10 s no se reinicia
-  const cerrar = useRef(onCerrar); cerrar.current = onCerrar;
-  const avisarRef = useRef(avisar); avisarRef.current = avisar;
-  useEffect(() => {
-    let activo = true;
-    const tiempos: number[] = [];
-    // La siguiente consulta sale 10 s después de que termina la anterior (PagoFácil pide cada 10 s): nunca se enciman
-    const siguiente = () => { if (activo) tiempos.push(window.setTimeout(consultar, 10000)); };
-    const consultar = () => api.post<Pago>(`/pagos/${pago.id}/verificar`).then((p) => {
-      if (!activo) return;
-      if (p.estado === 'pagado') {
-        activo = false;
-        setFase('saliendo');
-        tiempos.push(window.setTimeout(() => setFase('listo'), 400));
-        tiempos.push(window.setTimeout(() => { avisarRef.current('Pago recibido. La cuota quedó pagada.'); cerrar.current(); }, 2600));
-      } else if (p.estado === 'anulado') { avisarRef.current(p.aviso ?? 'PagoFácil anuló este QR.', true); cerrar.current(); }
-      else siguiente();
-    }).catch(siguiente);
-    siguiente();
-    return () => { activo = false; tiempos.forEach(clearTimeout); };
-  }, [pago.id]);
-
-  const n = pago.cuota?.cotizacion?.nro_cuotas ?? 1;
-  const cuota = n > 1 ? `Cuota ${pago.cuota?.nro} de ${n}` : 'Pago único';
-  return (
-    <Modal titulo={fase === 'listo' ? 'Pago confirmado' : 'Pagar con QR'} onCerrar={onCerrar} ancho="30rem">
-      {fase === 'listo' ? (
-        <div className="pago-confirmado" role="status" aria-live="polite">
-          <svg viewBox="0 0 52 52" aria-hidden="true">
-            <circle cx="26" cy="26" r="24" />
-            <path d="M15 27l7 7 15-16" />
-          </svg>
-          <strong>¡Listo! Pago recibido</strong>
-          <span>{cuota} · {bs(pago.monto)} Bs</span>
-        </div>
-      ) : (
-        <div className={`pago-listo${fase === 'saliendo' ? ' qr-saliendo' : ''}`}>
-          {pago.qr_base64 ? <img className="qr-pago qr-grande" src={`data:image/png;base64,${pago.qr_base64}`} alt="Código QR de pago" />
-            : <p className="aviso-vacio">PagoFácil no devolvió la imagen.</p>}
-          <p className="qr-monto">
-            <span>{cuota}</span>
-            <strong>{bs(pago.monto)} Bs</strong>
-          </p>
-        </div>
-      )}
-    </Modal>
-  );
-}
-
-export function VerQr({ pago, recargar }: { pago: Registro; recargar: () => void }) {
-  const avisar = useAvisar();
-  const [qr, setQr] = useState<Pago | null>(null);
-  if (pago.metodo !== 'qr' || pago.estado !== 'pendiente') return null;
-  return (
-    <>
-      <BotonAccion titulo="Ver QR" icono={QrCode} onClick={() => api.get<Pago>(`/pagos/${pago.id}`).then(setQr).catch((e: ErrorApi) => avisar(e.message, true))} />
-      <BotonAccion titulo="Ya pagué: verificar" icono={RefreshCw} onClick={async () => {
-        try {
-          const p = await api.post<Pago>(`/pagos/${pago.id}/verificar`);
-          avisar(p.aviso ?? 'Consulta enviada a PagoFácil.', p.estado === 'anulado');
-          recargar();
-        } catch (e) { const err = e as ErrorApi; avisar(err.campos.pago ?? err.message, true); }
-      }} />
-      {qr && <ModalQr pago={qr} onCerrar={() => { setQr(null); recargar(); }} />}
-    </>
-  );
-}
-
+/** Un pago con tarjeta que quedó sin terminar (cerraron la ventana): se puede anular. Para pagar se usa la cuota. */
 function AccionesPago({ r, recargar }: { r: Registro; recargar: () => void }) {
-  const { puede } = useSesion();
   if (r.estado !== 'pendiente') return null;
-  return (
-    <>
-      <VerQr pago={r} recargar={recargar} />
-      {puede('pagos.confirmar') && r.metodo !== 'qr' && (
-        <AccionConFormulario titulo="Confirmar pago" icono={Check} clase="btn-editar" ruta={`/pagos/${r.id}/confirmar`} exito="Pago confirmado."
-                             recargar={recargar} ayuda={<p>Verifique el comprobante del {texto(METODOS_PAGO, r.metodo).toLowerCase()} antes de confirmar.</p>}
-                             campos={[{ nombre: 'nro_transaccion', etiqueta: 'N° de transacción o comprobante', ejemplo: 'TRX-884512', requerido: true, ancho: true }]} />
-      )}
-      <AccionDirecta titulo="Anular pago" icono={X} clase="btn-eliminar" ruta={`/pagos/${r.id}/anular`} exito="Pago anulado." recargar={recargar} />
-    </>
-  );
+  return <AccionDirecta titulo="Anular pago" icono={X} clase="btn-eliminar" ruta={`/pagos/${r.id}/anular`} exito="Pago anulado." recargar={recargar} />;
 }
 
 export const pagos: Modulo = {
   permisos: { ver: 'pagos.ver' },
   ruta: '/pagos', titulo: 'Historial de pagos', singular: 'Pago', busquedaServidor: true, ejemploBusqueda: 'Cliente, contrato o pedido', filtroFecha: 'Fecha de pago',
-  descripcion: 'Pagos únicos y cuotas, por QR (se confirma solo con PagoFácil) o en efectivo en caja.',
+  descripcion: 'Pagos únicos y cuotas, con tarjeta (Stripe) o en efectivo en caja.',
   filtros: [
     { nombre: 'estado', etiqueta: 'Estado', opciones: [{ valor: 'pendiente', texto: 'Pendiente' }, { valor: 'pagado', texto: 'Pagado' }, { valor: 'anulado', texto: 'Anulado' }] },
     { nombre: 'metodo', etiqueta: 'Método', opciones: METODOS_PAGO },

@@ -38,15 +38,10 @@ return [
     // Opcional: clave gratuita de https://brave.com/search/api/ para buscar páginas sospechosas sin bloqueos
     'brave_search' => ['key' => env('BRAVE_SEARCH_KEY')],
 
-    'pagofacil' => [
-        'url' => env('PAGOFACIL_BASE_URL', 'https://masterqr.pagofacil.com.bo/api/services/v2'),
-        'token_service' => env('PAGOFACIL_TOKEN_SERVICE'),
-        'token_secret' => env('PAGOFACIL_TOKEN_SECRET'),
-        'metodo' => env('PAGOFACIL_METODO'),
-        // PagoFácil necesita una URL pública; en local se usa una que solo responde (la consulta de cada 10 s confirma el pago)
-        'callback_url' => env('PAGOFACIL_CALLBACK_URL') ?: 'https://postman-echo.com/post',
-        // Modo prueba: al banco se le cobra 0.01 Bs, pero la cuota se marca pagada por su monto real
-        'modo_prueba' => (bool) env('PAGOFACIL_MODO_PRUEBA', false),
+    // Pago con tarjeta. Claves en dashboard.stripe.com > Desarrolladores > Claves de API (pk_... y sk_...)
+    'stripe' => [
+        'key' => env('STRIPE_KEY'),
+        'secret' => env('STRIPE_SECRET'),
     ],
 
 ];

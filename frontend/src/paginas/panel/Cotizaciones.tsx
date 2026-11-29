@@ -1,5 +1,5 @@
 /** Cotización: armarla (servicios + pago único o en cuotas), aprobarla y pagar cada cuota con un método registrado. */
-import { ArrowLeft, Banknote, CalendarPlus, Check, CreditCard, Lock, Minus, Plus, QrCode, Upload, X } from 'lucide-react';
+import { ArrowLeft, Banknote, CalendarPlus, Check, CreditCard, Lock, Minus, Plus, Upload, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, ErrorApi, listarTodo, recurso } from '../../api/cliente';
@@ -8,7 +8,8 @@ import { bs, Cargando, Confirmar, Estado, fecha, fechaHora, nombreCotizacion } f
 import { Selector } from '../../componentes/Selector';
 import { useAvisar } from '../../contexto/avisos';
 import { useSesion } from '../../contexto/sesion';
-import { AccionesPauta, BotonAccion, ModalQr, TIPOS_PAUTA, VerQr } from './modulos';
+import { ModalTarjeta } from '../../componentes/PagoTarjeta';
+import { AccionesPauta, BotonAccion, TIPOS_PAUTA } from './modulos';
 
 // ---------------------------------------------------------------------------
 // Nueva cotización (y editar una que aún no se aprobó: /cotizaciones/:id/editar)
@@ -164,21 +165,21 @@ export function CotizacionNueva() {
 }
 
 // ---------------------------------------------------------------------------
-// Cuotas: se pagan con QR de PagoFácil (el cliente desde su cuenta o el Encargado en caja) o en efectivo (en caja)
+// Cuotas: se pagan con tarjeta por Stripe (el cliente desde su cuenta o el Encargado en caja) o en efectivo (en caja)
 // ---------------------------------------------------------------------------
-/** propia: la cotización es del usuario (ve "Pagar con QR"); el personal cobra en caja con QR o efectivo. */
+/** propia: la cotización es del usuario (ve "Pagar con tarjeta"); el personal cobra en caja con tarjeta o efectivo. */
 export function TablaCuotas({ cuotas, recargar, pagable, propia }: { cuotas: Cuota[]; recargar: () => void; pagable: boolean; propia: boolean }) {
   const { puede } = useSesion();
   const avisar = useAvisar();
   const [cobrando, setCobrando] = useState<Cuota | null>(null);
   const [generando, setGenerando] = useState<number | null>(null);
-  const [qr, setQr] = useState<Pago | null>(null);
+  const [cobro, setCobro] = useState<Pago | null>(null);
 
-  /** Genera el QR de la cuota (a nombre del cliente de la cotización) y lo muestra para escanearlo. */
-  const pagarConQr = async (c: Cuota) => {
+  /** Crea el cobro en Stripe (a nombre del cliente de la cotización) y abre la tarjeta para pagarlo. */
+  const pagarConTarjeta = async (c: Cuota) => {
     setGenerando(c.id);
     try {
-      setQr(await api.post<Pago>(`/cuotas/${c.id}/pagar`));
+      setCobro(await api.post<Pago>(`/cuotas/${c.id}/pagar`));
     } catch (e) {
       const err = e as ErrorApi;
       avisar(err.campos.pago ?? err.campos.cuota ?? err.message, true);
@@ -194,8 +195,7 @@ export function TablaCuotas({ cuotas, recargar, pagable, propia }: { cuotas: Cuo
           <tbody>
             {cuotas.map((c) => {
               const ultimo = c.pagos?.[0];
-              const enProceso = c.pagos?.find((p) => p.estado === 'pendiente');
-              const pendiente = pagable && c.estado !== 'pagada';
+                            const pendiente = pagable && c.estado !== 'pagada';
               return (
                 <tr key={c.id}>
                   <td data-titulo="Cuota"><strong>{cuotas.length === 1 ? 'Pago único' : `${c.nro} de ${cuotas.length}`}</strong></td>
@@ -204,17 +204,16 @@ export function TablaCuotas({ cuotas, recargar, pagable, propia }: { cuotas: Cuo
                   <td data-titulo="Estado"><Estado valor={c.estado} /></td>
                   <td data-titulo="Pago">{!ultimo ? '—' : (
                     // Solo cómo y cuándo: el estado ya está en la columna Estado
-                    <>{ultimo.metodo === 'qr' ? 'QR' : 'Efectivo'}
+                    <>{ultimo.metodo === 'tarjeta' ? 'Tarjeta' : 'Efectivo'}
                       <small className="ayuda"> · {ultimo.estado === 'pagado' ? fecha(ultimo.pagado_en)
-                        : ultimo.estado === 'pendiente' ? 'esperando confirmación' : 'anulado'}</small></>
+                        : ultimo.estado === 'pendiente' ? 'sin terminar' : 'anulado'}</small></>
                   )}</td>
                   <td className="col-acciones">
                     <div className="acciones">
-                      {enProceso && <VerQr pago={enProceso as unknown as Registro} recargar={recargar} />}
-                      {pendiente && !enProceso && (generando === c.id ? <span className="giro" aria-label="Generando QR" /> : (
+                      {pendiente && (generando === c.id ? <span className="giro" aria-label="Preparando el pago" /> : (
                         propia && puede('pagos.pagar')
-                          ? <button type="button" className="btn btn-registro btn-chico" onClick={() => pagarConQr(c)}><QrCode /> Pagar con QR</button>
-                          : puede('pagos.confirmar') && <BotonAccion titulo="Cobrar con QR" icono={QrCode} onClick={() => pagarConQr(c)} />
+                          ? <button type="button" className="btn btn-registro btn-chico" onClick={() => pagarConTarjeta(c)}><CreditCard /> Pagar con tarjeta</button>
+                          : puede('pagos.confirmar') && <BotonAccion titulo="Cobrar con tarjeta" icono={CreditCard} onClick={() => pagarConTarjeta(c)} />
                       ))}
                       {pendiente && puede('pagos.confirmar') && (
                         <BotonAccion titulo="Registrar pago en efectivo" icono={Banknote} clase="btn-editar" onClick={() => setCobrando(c)} />
@@ -227,7 +226,7 @@ export function TablaCuotas({ cuotas, recargar, pagable, propia }: { cuotas: Cuo
           </tbody>
         </table>
       </div>
-      {qr && <ModalQr pago={qr} onCerrar={() => { setQr(null); recargar(); }} />}
+      {cobro && <ModalTarjeta pago={cobro} onCerrar={() => { setCobro(null); recargar(); }} />}
       {cobrando && (
         <Confirmar texto={`¿Registrar que el cliente pagó ${bs(cobrando.monto)} Bs en efectivo?`} accion="Registrar cobro" onNo={() => setCobrando(null)}
                    onSi={async () => {

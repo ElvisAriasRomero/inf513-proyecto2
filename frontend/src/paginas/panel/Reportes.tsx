@@ -8,12 +8,10 @@ interface Reporte { titulo: string; columnas: { clave: string; titulo: string }[
 
 const TIPOS: { clave: string; texto: string; ayuda: string }[] = [
   { clave: 'cotizaciones', texto: 'Cotizaciones', ayuda: 'Cotizaciones por fecha, con su forma de pago y estado.' },
-  { clave: 'ingresos', texto: 'Ingresos cobrados', ayuda: 'Pagos confirmados (QR o efectivo) por fecha de pago.' },
+  { clave: 'ingresos', texto: 'Ingresos cobrados', ayuda: 'Pagos confirmados (tarjeta o efectivo) por fecha de pago.' },
   { clave: 'por_cobrar', texto: 'Cuotas por cobrar', ayuda: 'Cuotas pendientes y vencidas, con el teléfono del cliente.' },
   { clave: 'servicios', texto: 'Servicios vendidos', ayuda: 'Cantidad y monto de cada servicio en cotizaciones aprobadas.' },
   { clave: 'pautas', texto: 'Pautas y alcance', ayuda: 'Pautas programadas o publicadas con su última medición.' },
-  { clave: 'accesos', texto: 'Inicios de sesión', ayuda: 'Logins aceptados y fallidos por usuario (bitácora).' },
-  { clave: 'recursos', texto: 'Acciones más realizadas', ayuda: 'Lo que más hacen los usuarios en el sistema (bitácora).' },
 ];
 
 /** Columnas de dinero: se muestran en Bs y se suman al pie. */
