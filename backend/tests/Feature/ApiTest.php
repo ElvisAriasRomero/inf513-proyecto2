@@ -35,9 +35,15 @@ class ApiTest extends TestCase
             ->assertJsonPath('errors.email.0', 'Escriba un correo válido, por ejemplo nombre@gmail.com.')
             ->assertJsonPath('errors.telefono.0', 'El campo teléfono es obligatorio.');
 
-        $this->login('cliente@tvu.test');
+        $cli = $this->login('cliente@tvu.test');
         $this->assertDatabaseHas('bitacora', ['evento' => 'login_fallido', 'email' => 'cliente@tvu.test']);
         $this->assertDatabaseHas('bitacora', ['evento' => 'login_ok', 'email' => 'cliente@tvu.test']);
+
+        // Solo se registran las acciones que cambian algo: consultar (GET) no llena la bitácora
+        $this->getJson('/api/cotizaciones', $cli)->assertOk();
+        $this->assertDatabaseMissing('bitacora', ['evento' => 'acceso', 'metodo' => 'GET']);
+        $this->postJson('/api/cotizaciones', ['tipo_pago' => 'contado', 'detalles' => [['servicio_id' => 1, 'cantidad' => 1]]], $cli)->assertCreated();
+        $this->assertDatabaseHas('bitacora', ['evento' => 'acceso', 'metodo' => 'POST', 'recurso' => 'api/cotizaciones']);
     }
 
     public function test_menu_dinamico_y_matriz_de_acceso(): void

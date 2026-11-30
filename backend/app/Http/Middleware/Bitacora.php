@@ -6,7 +6,11 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-/** Registra cada recurso de la API que se usa (para "recursos más accedidos"). El login se registra en AuthController. */
+/**
+ * Registra lo que cada usuario hace en el sistema: solo las acciones que cambian algo (crear, editar, eliminar, aprobar,
+ * pagar...). Las consultas (GET) no se registran: abrir una pantalla, paginar o filtrar llenaba la bitácora de "Vio ...".
+ * El inicio y cierre de sesión se registran en AuthController.
+ */
 class Bitacora
 {
     public function handle(Request $request, Closure $next)
@@ -14,7 +18,7 @@ class Bitacora
         $respuesta = $next($request);
 
         $uri = $request->route()?->uri();
-        if ($uri && $request->method() !== 'OPTIONS' && ! in_array($uri, ['api/login', 'api/logout', 'api/notificaciones'], true)) {
+        if ($uri && ! $request->isMethodSafe() && ! in_array($uri, ['api/login', 'api/logout'], true)) {
             self::registrar($request, 'acceso', auth('sanctum')->user(), $uri);
         }
 

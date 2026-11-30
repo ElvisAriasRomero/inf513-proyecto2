@@ -356,10 +356,15 @@ section > .tarjeta + .tarjeta, .pagina-libre > .rejilla-graficos + .dashboard-cu
 /* Forma de pago: mismo alto que la tarjeta de servicios, con el botón de registrar abajo */
 .pagina-cotizador .resumen-cotizacion { align-self: stretch; position: static; display: flex; flex-direction: column; }
 .pagina-cotizador .resumen-cotizacion > .btn-bloque { margin-top: auto; }
+/* Muchos servicios elegidos: la lista se desplaza por dentro y el total y el botón quedan siempre a la vista */
+.pagina-cotizador .resumen-cotizacion { min-height: 0; overflow: hidden; }
+.pagina-cotizador .elegidos { flex: 0 1 auto; min-height: 2rem; overflow-y: auto; align-content: start; padding-right: .25rem; }
+.pagina-cotizador .resumen-cotizacion > * { flex-shrink: 0; }
+.pagina-cotizador .resumen-cotizacion > .elegidos { flex-shrink: 1; }
 @media (max-width: 900px) {   /* en celular sí se desplaza la página entera */
   .panel-contenido:has(> .pagina-cotizador) { overflow-y: auto; }
   .panel-contenido > .pagina-cotizador { display: block; height: auto; }
-  .pagina-cotizador .lista-servicios { overflow: visible; }
+  .pagina-cotizador .lista-servicios, .pagina-cotizador .elegidos { overflow: visible; }
 }
 
 /* ---------- Torta completa (Método de cobro): sin hueco central; el total va debajo ---------- */
@@ -479,8 +484,14 @@ section > .tarjeta + .tarjeta, .pagina-libre > .rejilla-graficos + .dashboard-cu
 .hoja-totales .ok { color: var(--verde); }
 .hoja-totales .deuda { color: var(--rojo); }
 .hoja-contrato .tabla-contenedor { min-height: 0; }
+/* Servicios del contrato: encabezado + 3 filas a la vista, el resto con scroll (1lh = alto de una línea de la tabla) */
+.tabla-tres { font-size: .9rem; max-height: calc(3 * (1lh + 1.3rem + 1px) + 2.55rem); overflow-y: auto; }
+/* Total, pagado y saldo repartidos en el mismo alto que el título y la tabla */
+.hoja-resumen { align-items: stretch; }
+.hoja-totales { align-content: space-between; }
 @media (max-width: 760px) {
   .hoja-resumen { grid-template-columns: 1fr; }
+  .tabla-tres { max-height: none; }
   .hoja-totales { grid-template-columns: repeat(3, 1fr); padding: 1rem 0 0; border-left: none; border-top: 1px solid var(--borde); }
   .hoja-seccion { padding: 1.1rem 1rem; }
 }

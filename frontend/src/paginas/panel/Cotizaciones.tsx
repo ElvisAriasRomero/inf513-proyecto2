@@ -389,6 +389,8 @@ export function CotizacionDetalle() {
       <section className="hoja-seccion hoja-resumen">
         <div>
           <h2>Servicios</h2>
+          {/* Se ven 3 servicios; si hay más, la tabla se desplaza por dentro (el encabezado queda fijo) */}
+          <div className="tabla-tres">
           <table className="tabla">
             <thead><tr><th>Servicio</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead>
             <tbody>
@@ -397,6 +399,7 @@ export function CotizacionDetalle() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
         <dl className="hoja-totales">
           <div><dt>Total</dt><dd>{bs(cot.total)} Bs</dd></div>
